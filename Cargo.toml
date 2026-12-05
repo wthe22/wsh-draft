@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+# The code rules' limits (docs/development/code-rules.md, Size). The thresholds are in clippy.toml;
+# tools/check denies every warning, so both fail the check.
+[workspace.lints.clippy]
+too_many_arguments = "deny"
+cognitive_complexity = "warn"

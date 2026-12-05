@@ -1,0 +1,86 @@
+# AGENTS.md
+
+Start here. Read only the guide your task needs.
+
+## What this is
+
+wsh, a new scripting language, at the design stage. The design starts from the coding experience, from the
+product down to each area of the language; the interpreter is designed afterwards to make it real. The owner
+decides the design and writes the final interpreter; an agent proposes the design one step at a time and
+builds a prototype beside it, one part at a time, for the owner to review and learn from.
+
+Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`, the agent's prototype) and
+`crates/wsh` (package `wsh`, the owner's code). No dependencies yet.
+
+## Read before a task
+
+| Task | Read |
+|---|---|
+| Any task: which design step is next, how a step is reviewed | `docs/design/README.md` |
+| What wsh is for and which qualities win (every design and code task) | `docs/design/product.md` |
+| Before proposing anything: what was accepted and rejected, and why | `docs/design/decisions.md` |
+| Before discussing or proposing on a subject: what the owner's earlier drafts hold on it | `docs/drafts/README.md` |
+| Prototype work: which part is next, how a part is reviewed | `docs/prototype/README.md` |
+| What the language is, as the owner decided | `docs/spec/README.md` |
+| Writing code | `docs/development/code-rules.md` |
+| Setting up, building, running checks | `docs/development/setup.md` |
+| Where a doc belongs, how docs are written | `docs/README.md` |
+
+Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
+
+## Hard rules
+
+- **`crates/wsh/` is the owner's code.** Never edit, format or "fix" it, unless the owner asks for that
+  change in words. Read it and review it when asked; propose a change as text.
+- **`docs/spec/` is the owner's design.** Never change its content unless the owner asks. A proposal, or a
+  choice the spec leaves open, goes into the design step (`docs/design/`) or prototype part
+  (`docs/prototype/`) it belongs to.
+- **One step at a time, at the owner's pace.** Work only on the design step or prototype part the owner has
+  started, and only on its current stage (proposal, then code once the proposal is approved). Never build
+  ahead, never start the next one, and keep each small enough for the owner to review in one sitting.
+- **Do not decide design.** An open choice is written in the proposal with its options and a recommended
+  default, and the owner decides it in review. Code follows the approved proposal only.
+- **Record every verdict.** Each proposal the owner accepts or rejects goes into `docs/design/decisions.md`
+  with what was weighed at the time, in the same change. Never propose a rejected option again unless the
+  owner reopens it.
+- **Read the owner's designs first.** Before proposing on a subject, read what the owner already wrote on
+  it: `docs/spec/`, and its page in `docs/drafts/`. Something the drafts leave out or contradict is asked,
+  not assumed: `docs/drafts/conflicts.md` lists what is known.
+- **Ask the owner's view first.** When an argument of the owner's seems wrong or makes no sense, ask what
+  the owner has in mind before arguing against it: either side may be missing something.
+- **The best option known now.** A decision is reworked when the prototype shows a problem, so a proposal
+  does not deliberate long or rule things out early. A choice that is hard to picture comes with code
+  examples.
+- **Build for what is decided now.** No option or abstraction for a change that might come.
+- **No new dependency** without the owner's yes: the owner will rebuild the prototype by hand.
+- **Docs say "the owner"**, never he, she or they.
+- **Never read, print or commit secrets** or credential files. `tmp/` and `target/` stay gitignored; `tmp/`
+  is scratch and is deleted without warning.
+
+## Checks before every commit
+
+```bash
+tools/check              # every crate
+tools/check wsh-proto    # only the crate the change touches
+```
+
+`cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` and `tools/check-size`. Work is not done until
+they pass. Prototype work checks `wsh-proto` alone, so the owner's unfinished code never blocks it.
+
+## Committing
+
+- Commit each finished step with a message that names the part and the step.
+- Another session may be working in the same tree. Check `git status` and `git log` before editing, and never
+  touch a file another task owns.
+- Commit by path, so you take only your own files: `git commit -m "…" -- <your files>`. Name a renamed file by
+  its new name; `git rm` a deleted one.
+- Do not push or rewrite history unless asked.
+
+## When you find a mistake
+
+Add one short line to the guide it belongs to (code rules, setup), saying what to do, in the fix's commit. No
+story.
+
+## Environment
+
+Windows. The shell for scripts is bash (git-bash); `tools/*` are bash scripts.

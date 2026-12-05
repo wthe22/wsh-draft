@@ -1,0 +1,12 @@
+[package]
+name = "wsh-proto"
+description = "The agent's prototype of the wsh interpreter, built one reviewed part at a time"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

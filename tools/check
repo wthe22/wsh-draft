@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#
+# check -- the checks before every commit (docs/development/setup.md, Checks).
+#
+#   tools/check                 every crate
+#   tools/check wsh-proto       only the named packages (wsh-proto, wsh)
+#
+# Naming the package a change touches keeps the other crate's unfinished work from failing it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ "$#" -eq 0 ]; then
+    fmt_scope=(--all)
+    scope=(--workspace)
+else
+    fmt_scope=()
+    scope=()
+    for p in "$@"; do
+        fmt_scope+=(-p "$p")
+        scope+=(-p "$p")
+    done
+fi
+
+cargo fmt "${fmt_scope[@]}" --check
+cargo clippy "${scope[@]}" --all-targets -- -D warnings
+cargo test "${scope[@]}"
+tools/check-size
+echo "check: all passed"

@@ -1,0 +1,7 @@
+# Thresholds of docs/development/code-rules.md (Size). Cargo.toml turns both lints on for every crate.
+
+# At most five parameters: more means a missing type that groups them.
+too-many-arguments-threshold = 5
+
+# A function is too much when it does several separately named jobs in sequence.
+cognitive-complexity-threshold = 25
