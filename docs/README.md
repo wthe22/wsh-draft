@@ -8,6 +8,7 @@ scratchpad for trying code: [`../samples/`](../samples/README.md).
 |---|---|---|
 | [`design/`](design/README.md) | What wsh is for (the product), how a design step is proposed and decided, and the verdicts on the product and the repository | the agent; the owner decides |
 | [`spec/`](spec/README.md) | The language, one file per subject: what the owner decided, its parsing rules, notes, and the discussion | the agent; the decided parts only from the owner's decisions |
+| [`tooling/`](tooling/README.md) | The tools around the language, one file per tool: the LSP, and later the formatter, error messages, the prompt, built-in help | the agent; the decided parts only from the owner's decisions |
 | [`prototype/`](prototype/README.md) | The prototype's parts in order, each part's proposal, its open choices and its review state | the agent; the owner reviews |
 | [`development/`](development/README.md) | How the code is set up, built and checked, and the rules every line of code follows | both |
 | [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md) | — |
@@ -15,7 +16,8 @@ scratchpad for trying code: [`../samples/`](../samples/README.md).
 
 Where is a statement written? What wsh is for: `design/product.md`. Anything about one subject of the
 language (what the owner decided, its parsing rules, a proposal, an open choice, what the earlier drafts
-had): that subject's file in `spec/`. How the interpreter is built, or a choice about it: `prototype/`, in its
+had): that subject's file in `spec/`. A tool around the language (the LSP, the formatter): its file in
+`tooling/`. How the interpreter is built, or a choice about it: `prototype/`, in its
 part. How the code is set up or checked: `development/`. The earlier drafts outside any subject: `drafts/`.
 
 ## Writing rules

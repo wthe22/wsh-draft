@@ -108,8 +108,8 @@ out.
 
 ## Beyond the syntax
 
-The coding experience is also what surrounds the language. Each is designed in the tools step: error
-messages that point at the place in the source, say what was not done and suggest the fix; a formatter with
-one style and no options; editor support (highlighting, completion, go to definition, mistakes shown while
+The coding experience is also what surrounds the language. Each is designed in
+[tooling](../tooling/README.md): error messages that point at the place in the source, say what was not done
+and suggest the fix; a formatter with one style and no options; editor support (highlighting, completion, go to definition, mistakes shown while
 typing); a prompt with history and completion, running the same language as a script; built-in help for
 every command, function and method.

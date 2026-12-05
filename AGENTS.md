@@ -20,6 +20,7 @@ Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`,
 | What wsh is for and which qualities win (every design and code task) | `docs/design/product.md` |
 | Before proposing anything: what was accepted and rejected, and why | the subject's file in `docs/spec/` (its Discussion); `docs/design/decisions.md` for the product and the repository |
 | Before discussing or proposing on a subject: what the owner decided and what the earlier drafts hold on it | the subject's file in `docs/spec/` |
+| The tools around the language: LSP, formatter, error messages | `docs/tooling/README.md` |
 | Prototype work: which part is next, how a part is reviewed | `docs/prototype/README.md` |
 | The language as the owner decided it; how a spec file is written | `docs/spec/README.md` |
 | The owner's samples, and the scratchpad for trying code | `samples/README.md` |

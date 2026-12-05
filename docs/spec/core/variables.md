@@ -18,7 +18,7 @@ Nothing decided yet.
 
 | Proposal | Verdict | Day | Reason |
 |---|---|---|---|
-| Creating a variable written apart from changing it (Rust's `let`), so a misspelt `set nn = $n * 2` is an error | rejected | 2026-12-05 | Not a language design problem: tools catch it, as an LSP flags an unused variable (the owner) |
+| Creating a variable written apart from changing it (Rust's `let`), so a misspelt `set nn = $n * 2` is an error | rejected | 2026-12-05 | Not a language design problem: tools catch it, as an LSP flags an unused variable (the owner; [lsp](../../tooling/lsp.md)) |
 
 ### In the earlier drafts
 
