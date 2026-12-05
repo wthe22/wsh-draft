@@ -23,7 +23,8 @@ Newest first. Paths outside this repository are under `D:\workspace\software\`.
 
 | Source | Dates | Holds |
 |---|---|---|
-| The owner's spec pages, written into [`docs/spec/`](../spec/README.md) | 2026-07 | The owner's latest pages: integers, strings, `set`, `if`, `match`, `fn`, formula functions |
+| The owner's spec pages, written into [`docs/spec/`](../spec/README.md) | 2026-07 | The owner's latest pages: integers, strings, `set`, `if`, `match`, `fn` |
+| The owner's Excel functions page, kept as [`samples/excel.md`](../../samples/excel.md) | 2026-07 | Formula functions and formula examples |
 | `wsh3/spec/wsh spec.md` | 2026-06 | An earlier string page |
 | `wsh3/src/src_v2/` | 2026-01 to 06 | Lexer, data types, argument parser: the owner's and the AI's side by side |
 | [`samples/argparse-v1.sh`](../../samples/argparse-v1.sh), from `wsh3/samples/` | 2026-03 | How a script declares its arguments |

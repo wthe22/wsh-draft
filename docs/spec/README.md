@@ -41,9 +41,3 @@ terms and as close to the owner's words as possible.
 | [if](statements/if.md) | `if`, `else if`, `else` |
 | [match](statements/match.md) | `match` with value patterns and `_` |
 | [fn](statements/fn.md) | Defining a function |
-
-## Functions
-
-| Page | Covers |
-|---|---|
-| [excel](functions/excel.md) | Spreadsheet-style functions (numbers, math) and formula examples |

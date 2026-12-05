@@ -7,7 +7,7 @@ agent decides none of them. Newest source first in each.
 
 ### How a variable is written
 
-- **The [formula functions](../spec/functions/excel.md) page** writes `$self.price`, in a formula.
+- **The [formula functions](../../samples/excel.md) page** writes `$self.price`, in a formula.
 - **The [string page](../spec/types/string/README.md)** writes `$"Hello, {name}"`, with no `$` inside the braces.
 - **Older drafts:** `${name}` in commands, `{name}` in calculations (`wsh-spec.sh`, most samples); bare `n`
   in calculations (`wtok`'s `blocks.sh`).
