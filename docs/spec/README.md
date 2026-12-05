@@ -85,3 +85,12 @@ Can be used in computations.
 | [none](types/none.md) | `none`, and empty values |
 | [list](types/list.md) | Lists |
 | [map](types/map.md) | Maps (mappings): keys, nesting |
+| [struct](types/struct.md) | Types a script defines, with named fields |
+
+## Library
+
+Built-in values and their methods.
+
+| File | Covers |
+|---|---|
+| [random](library/random.md) | Random numbers: `$random` |

@@ -10,6 +10,12 @@ parts of one: [expansions](expansions.md).
 The language does not tell creating a variable from changing one. A misspelt name is caught by tools:
 [lsp](../../tooling/lsp.md).
 
+**Source:** the owner, 2026-12-06.
+
+A value is always copied, never shared: after `set him = $you`, changing `$him` leaves `$you` as it was. This
+holds for every value, an instance of a [struct](../types/struct.md) too: `set r2 = $random` makes a second
+generator that gives the same numbers as `$random`.
+
 ## Discussion
 
 ### The owner's prototypes
@@ -22,6 +28,7 @@ The language does not tell creating a variable from changing one. A misspelt nam
 | Proposal | Verdict | Day | Reason |
 |---|---|---|---|
 | Creating a variable written apart from changing it (Rust's `let`), so a misspelt `set nn = $n * 2` is an error | rejected | 2026-12-05 | Not a language design problem: tools catch it, as an LSP flags an unused variable (the owner; [lsp](../../tooling/lsp.md)) |
+| A value shared between two names, as objects are in Python, JavaScript, Java and C# | rejected | 2026-12-06 | A trap for all levels of experience (the owner) |
 
 ### In the earlier drafts
 
@@ -40,7 +47,7 @@ The drafts disagree:
 - Older drafts: `${name}` in commands, `{name}` in calculations (`wsh-spec.sh`, most samples); bare `n` in
   calculations (`blocks.sh`).
 - Not written anywhere: where `$name` ends. `${name}` marks its end; with `$name`, is `echo $name.txt` the key
-  `txt` of `name`, or `name` followed by `.txt`?
+  `txt` of `name`, or `name` followed by `.txt`? Decided: [expansions](expansions.md#spec).
 
 **Special variables** (`wsh-spec.sh`): constants `PID`, `SCRIPT`, `FN` (the current function); from the
 environment `PATH`, `OS`, `HOSTNAME`; worked out when read `TIME`, `DATE`, `DATETIME`, `TMP`, `USERNAME`.

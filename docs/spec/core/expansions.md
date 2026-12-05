@@ -5,9 +5,27 @@ text with values, a spread list.
 
 ## Spec
 
-Nothing decided yet. Text with values (`$"…"`): [string](../types/string.md#string-interpolation).
+**Source:** the owner, 2026-12-06.
+
+- `.` after a variable reads a key: `$name.txt` is the key `txt` of `name`. Text right after a variable is
+  written inside a string: `$"{name}.txt"`.
+- `.` with `( )` calls a method: `$random.int(1, 6)` ([fn](../statements/fn.md#spec)). Keys and methods
+  have separate names: a key `len` and a method `len()` can both exist.
+
+Text with values (`$"…"`): [string](../types/string.md#string-interpolation).
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| `.` after a variable reads a key, so text right after a variable needs `$"{name}.txt"` | accepted | 2026-12-06 | The trade-off is worth the gains (the owner) |
+
+### Open
+
+- **The risk** the owner sees in `.` reading a key and `.name()` calling a method, to think about later
+  (2026-12-06). One seen in chat: `echo $file.txt`, meant as a file name, reads a key.
 
 ### In the earlier drafts
 

@@ -4,7 +4,9 @@
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-06.
+
+A `for` can collect into a list, as [`loop`](loop.md#spec) can.
 
 ## Discussion
 

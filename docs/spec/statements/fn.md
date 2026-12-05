@@ -17,6 +17,11 @@ fn function_name([args] ...) [-> data_type] {
 
 `fn` is a statement: it can be used in computations.
 
+**Source:** the owner, 2026-12-06.
+
+- A function is never called without `$`.
+- A method always takes `( )`, even with no arguments: `$random.int(1, 6)`, `"abc".len()`.
+
 ## Notes
 
 > **Interpretation:** `[ ]` marks a part that may be left out, and `...` a part that may repeat: a function
@@ -25,6 +30,13 @@ fn function_name([args] ...) [-> data_type] {
 > **Not decided:** how an argument is written, and how two arguments are separated.
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| A function called without `$`: as a command (`double_it_until 1 100`) or as `factorial(5)` | rejected | 2026-12-06 | The owner's feeling that it might cause a lot of problems |
+| A method called without `( )` | rejected | 2026-12-06 | A method is an expression (the owner) |
 
 ### In the earlier drafts
 

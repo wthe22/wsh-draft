@@ -2,7 +2,13 @@
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-06.
+
+For now the first item's index is 1. Whether it is 0 or 1 is not settled.
+
+## Notes
+
+> **Not decided:** the [string](string.md#string-operations) page's `"abc"[1, -1] -> "bc"` counts from 0.
 
 ## Discussion
 

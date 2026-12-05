@@ -52,7 +52,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
   owner decided, and in its Discussion what the earlier drafts hold. Something the drafts leave out or
   contradict is asked, not assumed.
 - **Write docs once settled.** Warnings and questions about the owner's prototypes (`samples/scratchpad/`)
-  and ideas are raised in chat. They go into the docs once no warning is left, or when the owner says so.
+  and ideas are raised in chat. What is settled goes into the docs once at least 3 items are settled, or when
+  the owner says so, without waiting for the rest; what is still open stays in chat.
 - **Ask the owner's view first.** When an argument of the owner's seems wrong or makes no sense, ask what
   the owner has in mind before arguing against it: either side may be missing something.
 - **The best option known now.** A decision is reworked when the prototype shows a problem, so a proposal

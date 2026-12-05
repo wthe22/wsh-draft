@@ -8,6 +8,10 @@
 
 wsh has no `while`.
 
+**Source:** the owner, 2026-12-06.
+
+`loop` can collect its body's values into a list.
+
 ## Discussion
 
 ### Verdicts
@@ -36,6 +40,7 @@ wsh has no `while`.
   ```
 
 - **`skip`** in place of `continue`; `break` stays.
+- **Collecting** (2026-12-06): `set result = loop 3 { $random.int(1, 6) }` gives a list of 3 numbers.
 
 Not in the spec yet: if `skip` is decided, the owner's [match](match.md) example (`continue` in an arm) and
 the [for](for.md) proposal A (`continue` to skip a round) change with it.

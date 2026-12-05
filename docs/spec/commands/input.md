@@ -19,6 +19,9 @@ Reading input from the user: `input`, and `read` in the older drafts.
 
 What a command may not do in computations: [commands](README.md#verdicts).
 
+Why `input` is kept out of computations: it needs user input, and that is the only reason (the owner,
+2026-12-06). So `$random` can be used in them: [random](../library/random.md).
+
 ### In the earlier drafts
 
 | Source | Written |
