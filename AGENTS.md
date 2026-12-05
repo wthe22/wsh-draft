@@ -50,6 +50,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
 - **Read the owner's designs first.** Before proposing on a subject, read its file in `docs/spec/`: what the
   owner decided, and in its Discussion what the earlier drafts hold. Something the drafts leave out or
   contradict is asked, not assumed.
+- **Write docs once settled.** Warnings and questions about the owner's prototypes (`samples/scratchpad/`)
+  and ideas are raised in chat. They go into the docs once no warning is left, or when the owner says so.
 - **Ask the owner's view first.** When an argument of the owner's seems wrong or makes no sense, ask what
   the owner has in mind before arguing against it: either side may be missing something.
 - **The best option known now.** A decision is reworked when the prototype shows a problem, so a proposal

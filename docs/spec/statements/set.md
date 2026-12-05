@@ -29,7 +29,7 @@ set date = 2026-06-29
 - `set` everywhere, inside a block too: `set n = 1`.
 - A calculation written straight after `=`, with no `$[ ]`: `set n = $n * 2`.
 - A block as the value: `set result = { … }` ([blocks](../core/blocks.md#the-owners-prototypes)).
-- Creating and changing a variable look the same: [variables](../core/variables.md#open).
+- Creating and changing a variable look the same: [variables](../core/variables.md#verdicts).
 
 ### In the earlier drafts
 

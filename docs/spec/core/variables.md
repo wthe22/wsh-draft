@@ -14,13 +14,11 @@ Nothing decided yet.
 [`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05) reads a variable as `$n`, in a calculation
 (`set n = $n * 2`) and as a block's value ([blocks](blocks.md#the-owners-prototypes)).
 
-### Open
+### Verdicts
 
-- **Creating a variable or changing one.** In the prototype `set n = 1` creates `n` and `set n = $n * 2`
-  changes it, in the same form. So a misspelt name silently creates a new variable: with `set nn = $n * 2`
-  the loop changes nothing and no error is given. The product wants misspelt names found before running
-  ([product](../../design/product.md#scripts-first-checked-first)). Rust separates the two: `let mut n = 1;`
-  creates, `n = n * 2;` changes, and a misspelt `nn = n * 2;` is an error.
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| Creating a variable written apart from changing it (Rust's `let`), so a misspelt `set nn = $n * 2` is an error | rejected | 2026-12-05 | Not a language design problem: tools catch it, as an LSP flags an unused variable (the owner) |
 
 ### In the earlier drafts
 
