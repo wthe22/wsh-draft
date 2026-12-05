@@ -8,6 +8,12 @@ Nothing decided yet.
 
 ## Discussion
 
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| C: methods on the list with short functions (`orders.filter(o => …).map(…)`) | rejected | 2026-12-05 | Totally not beginner friendly (the owner) |
+
 ### The owner's direction
 
 - A `for` that gives a value is useful (2026-12-05).
@@ -66,7 +72,17 @@ newcomer, and is not a `for` at all.
 **Recommended: A.** It follows the direction for blocks, and a complex `for` stays an ordinary loop body.
 If a `for` building a list without saying so feels hidden, B.
 
-**Answer:**
+**Answer:** C rejected. A and B under consideration (2026-12-05): the owner remembers wanting something like
+A in the past; A and B are both strong, but something still feels missing.
+
+### Open
+
+What A and B leave unsaid, to weigh between them:
+
+- **Seeing it at the start.** In both, a reader learns that the `for` builds a list from `set names =`; then
+  in A from the last line of the body, in B from a `yield` somewhere inside it.
+- **Results other than a list:** a map, a sum, the first item that fits.
+- **Stopping early:** what `break` gives, the list so far or nothing.
 
 ### In the earlier drafts
 
