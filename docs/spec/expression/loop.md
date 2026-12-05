@@ -1,12 +1,36 @@
 # Loop
 
-`loop`, `break` and `continue`.
+`loop`, `break` and `continue`; no `while`.
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-05.
+
+wsh has no `while`: it is easy to get wrong for beginners.
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| A `while` loop | rejected | 2026-12-05 | Easy to get wrong for beginners (the owner) |
+
+### The owner's direction
+
+- A `loop` that gives a value through `break value`, as in Rust: interesting (2026-12-05).
+- Leaning towards a block being an expression whose last expression is its value:
+  [blocks](../core/blocks.md).
+
+### Open
+
+- **How the two fit.** In Rust both rules hold together: a block gives its last expression, and a `loop`
+  gives its `break` value, because its body's last expression runs every round and is thrown away.
+
+  ```rust
+  let size = { let w = 3; w * 2 };        // a block: its last expression, 6
+  let n = loop { break 30; };             // a loop: its break value, 30
+  ```
 
 ### In the earlier drafts
 
@@ -24,3 +48,6 @@ loop {
 ```
 
 The owner's [match](match.md) example also writes `continue` inside an arm.
+
+`calendar.sh` wraps a loop in a function only to hand a value back: `input_year` loops until the year typed
+is valid, then `return ${year}`.

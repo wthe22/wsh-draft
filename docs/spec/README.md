@@ -36,6 +36,7 @@ Rules every scope follows.
 | [commands and expressions](core/commands-and-expressions.md) | How scripting and computation share one language |
 | [lines](core/lines.md) | Lines, comments, continuing a line, chaining, redirection |
 | [words](core/words.md) | Plain words, and who decides a word's type |
+| [blocks](core/blocks.md) | `{ … }`, and whether a block gives a value |
 | [variables](core/variables.md) | How a variable is written; special variables |
 | [expansions](core/expansions.md) | `${ }`, `$( )`, `$[ ]`, `$"…"`, `$..`, variable modifiers |
 
@@ -66,8 +67,8 @@ Can be used in computations.
 |---|---|
 | [if](expression/if.md) | `if`, `else if`, `else`; how a condition is written |
 | [match](expression/match.md) | `match` with value patterns and `_` |
-| [loop](expression/loop.md) | `loop`, `break`, `continue` |
-| [for](expression/for.md) | `for … in` |
+| [loop](expression/loop.md) | `loop`, `break`, `continue`; no `while` |
+| [for](expression/for.md) | `for … in`, and a `for` that gives a value |
 | [operators](expression/operators.md) | Math, comparison, logic and bitwise operators; path tests |
 
 ## Types

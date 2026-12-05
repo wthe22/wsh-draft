@@ -17,6 +17,8 @@ Nothing decided here yet. Decided in their own scopes:
 
 - The owner likes the idea of an expression-first language like Rust; but for scripts, expressions and
   commands must be well thought out so that both work seamlessly (2026-12-05).
+- Leaning towards a block being an expression whose last expression is its value:
+  [blocks](blocks.md).
 - The two main jobs read code differently: [product](../../design/product.md#scripting-and-computation).
 
 ### In the earlier drafts
