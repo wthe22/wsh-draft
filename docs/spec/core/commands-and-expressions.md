@@ -21,6 +21,13 @@ Nothing decided here yet. Decided in their own scopes:
   [blocks](blocks.md).
 - The two main jobs read code differently: [product](../../design/product.md#scripting-and-computation).
 
+### Open
+
+- **A line of bare names, or a command.** The owner's prototype writes `n = n * 2` inside a block
+  ([blocks](blocks.md#the-owners-prototypes)). A line's first word names a command in the drafts
+  ([lines](lines.md)); not decided: how wsh tells `n = n * 2` from a command named `n` given the arguments
+  `=`, `n`, `*`, `2`.
+
 ### In the earlier drafts
 
 **Formulas alone** ([Excel sample](../../../samples/excel.md)): a formula for a computed column starts with

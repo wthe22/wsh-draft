@@ -9,6 +9,19 @@ Nothing decided yet.
 
 ## Discussion
 
+### The owner's prototypes
+
+[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05) writes names bare inside a block: `n = n * 2`,
+and `n` as the block's value ([blocks](blocks.md#the-owners-prototypes)).
+
+### Open
+
+- **Creating a variable or changing one.** If `n = 1` both creates `n` and changes it, a misspelt name
+  silently creates a new variable: in `nn = n * 2` the loop changes nothing and no error is given. The product
+  wants misspelt names found before running ([product](../../design/product.md#scripts-first-checked-first)).
+  Rust separates the two: `let mut n = 1;` creates, `n = n * 2;` changes, and a misspelt `nn = n * 2;` is an
+  error.
+
 ### In the earlier drafts
 
 **How a variable is written**, newest first:

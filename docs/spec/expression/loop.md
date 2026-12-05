@@ -22,6 +22,24 @@ wsh has no `while`: it is easy to get wrong for beginners.
 - Leaning towards a block being an expression whose last expression is its value:
   [blocks](../core/blocks.md).
 
+### The owner's prototypes
+
+[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05), its comments: "loop <N> times" and
+"loops: skip (rename from continue), break".
+
+- **`loop 3 { … }`** runs its body 3 times:
+
+  ```
+  loop 3 {
+      n = n * 2
+  }
+  ```
+
+- **`skip`** in place of `continue`; `break` stays.
+
+Not in the spec yet: if `skip` is decided, the owner's [match](match.md) example (`continue` in an arm) and
+the [for](for.md) proposal A (`continue` to skip a round) change with it.
+
 ### Open
 
 - **How the two fit.** In Rust both rules hold together: a block gives its last expression, and a `loop`

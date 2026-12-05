@@ -22,6 +22,18 @@ set date = 2026-06-29
 
 ## Discussion
 
+### The owner's prototypes
+
+[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05) sets a value without `set` inside a block:
+`n = 1`, `n = n * 2` ([blocks](../core/blocks.md#the-owners-prototypes)).
+
+### Open
+
+- **Two ways to set a value.** The prototype writes `set result = { … }` outside the block and `n = 1`
+  inside it. Not decided: whether `name = value` is how a value is set inside a block only, everywhere (and
+  `set` goes), or a shorthand beside `set`. Two forms for one thing is what the product's "easy to learn"
+  rules out ([product](../../design/product.md#the-qualities)).
+
 ### In the earlier drafts
 
 `set <options> var op value` (`wsh-spec.sh`):
