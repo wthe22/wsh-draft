@@ -6,7 +6,7 @@ How scripting (statements and commands first) and computation (expressions first
 
 Nothing decided here yet. Decided in their own scopes:
 
-- a command is not allowed in pure computations, though it can return a value
+- a command is not allowed in computations, though it can return a value
   ([commands](../commands/README.md));
 - a statement can be used in computations ([statements](../statements/README.md));
 - `if` and `match` give a value ([if](../expression/if.md), [match](../expression/match.md)).

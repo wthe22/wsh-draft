@@ -6,7 +6,7 @@ Reading input from the user: `input`, and `read` in the older drafts.
 
 **Source:** the owner, 2026-12-05.
 
-- `input` is a command: it is not allowed in pure computations ([commands](README.md#spec)).
+- `input` is a command: it is not allowed in computations ([commands](README.md#spec)).
 - `input` returns a value; it never sets a variable.
 
 ## Discussion

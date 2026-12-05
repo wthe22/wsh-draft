@@ -43,7 +43,7 @@ Rules every scope follows.
 
 ## Commands
 
-Not allowed in pure computations; a command can still return a value.
+Not allowed in computations; a command can still return a value.
 
 | File | Covers |
 |---|---|
