@@ -6,7 +6,8 @@ How scripting (statements and commands first) and computation (expressions first
 
 Nothing decided here yet. Decided in their own scopes:
 
-- a command cannot be used in computations ([commands](../commands/README.md));
+- a command is not allowed in pure computations, though it can return a value
+  ([commands](../commands/README.md));
 - a statement can be used in computations ([statements](../statements/README.md));
 - `if` and `match` give a value ([if](../expression/if.md), [match](../expression/match.md)).
 
@@ -17,14 +18,6 @@ Nothing decided here yet. Decided in their own scopes:
 - The owner likes the idea of an expression-first language like Rust; but for scripts, expressions and
   commands must be well thought out so that both work seamlessly (2026-12-05).
 - The two main jobs read code differently: [product](../../design/product.md#scripting-and-computation).
-
-### Open
-
-- **What "used in computations" means.** A command can return a value: `input` does, and never sets a
-  variable ([input](../commands/input.md)); the owner's `match` example takes it,
-  `match $(input -m "1 + 1 = ?") { … }`. So "a command cannot be used in computations" is not about giving
-  a value. It may mean that a command is not allowed where a computation runs (a calculation, a formula
-  inside another program). *Interpretation.*
 
 ### In the earlier drafts
 

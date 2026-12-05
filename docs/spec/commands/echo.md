@@ -6,7 +6,7 @@ Printing text.
 
 **Source:** the owner, 2026-12-05.
 
-`echo` is a command: it cannot be used in computations.
+`echo` is a command: it is not allowed in pure computations ([commands](README.md#spec)).
 
 ## Discussion
 

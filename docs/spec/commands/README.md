@@ -7,7 +7,9 @@ What a command is, and the builtin commands of the drafts. Statements, which can
 
 **Source:** the owner, 2026-12-05.
 
-A command cannot be used in computations: `echo`, `clear`, `input`.
+- A command is not allowed in pure computations, such as a calculation or a formula inside another
+  program: `echo`, `clear`, `input`.
+- A command can still return a value: [input](input.md).
 
 ## Notes
 
@@ -21,8 +23,7 @@ A command cannot be used in computations: `echo`, `clear`, `input`.
 | Proposal | Verdict | Day | Reason |
 |---|---|---|---|
 | Commands (cannot be used in computations) apart from statements (can be) | accepted | 2026-12-05 | The owner's proposal; the owner thinks it necessary |
-
-Open: what "used in computations" means ([commands and expressions](../core/commands-and-expressions.md#open)).
+| "Cannot be used in computations" means not allowed in pure computations (a calculation, a formula inside another program), not that a command gives no value | accepted | 2026-12-05 | `input` returns a value and the owner's `match` example uses it; quite a good definition for now (the owner) |
 
 ### In the earlier drafts
 

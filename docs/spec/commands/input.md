@@ -6,7 +6,7 @@ Reading input from the user: `input`, and `read` in the older drafts.
 
 **Source:** the owner, 2026-12-05.
 
-- `input` is a command: it cannot be used in computations.
+- `input` is a command: it is not allowed in pure computations ([commands](README.md#spec)).
 - `input` returns a value; it never sets a variable.
 
 ## Discussion
@@ -17,8 +17,7 @@ Reading input from the user: `input`, and `read` in the older drafts.
 |---|---|---|---|
 | `input` returns a value, never sets a variable | accepted | 2026-12-05 | As the owner's `match` example uses it, `match $(input -m …)`; v1's `read variable` set a variable instead |
 
-What "used in computations" means, now that a command returns a value:
-[commands and expressions](../core/commands-and-expressions.md#open).
+What a command may not do in computations: [commands](README.md#verdicts).
 
 ### In the earlier drafts
 
