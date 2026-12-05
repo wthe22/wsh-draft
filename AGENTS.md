@@ -28,6 +28,7 @@ Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`,
 | Writing code | `docs/development/code-rules.md` |
 | Setting up, building, running checks | `docs/development/setup.md` |
 | Where a doc belongs, how docs are written | `docs/README.md` |
+| Resuming a design subject: questions raised in chat and not settled yet | `.agent/open-in-chat.md` |
 
 Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
 
@@ -53,7 +54,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
   contradict is asked, not assumed.
 - **Write docs once settled.** Warnings and questions about the owner's prototypes (`samples/scratchpad/`)
   and ideas are raised in chat. What is settled goes into the docs once at least 3 items are settled, or when
-  the owner says so, without waiting for the rest; what is still open stays in chat.
+  the owner says so, without waiting for the rest; what is still open stays in chat, noted in
+  `.agent/open-in-chat.md`.
 - **Ask the owner's view first.** When an argument of the owner's seems wrong or makes no sense, ask what
   the owner has in mind before arguing against it: either side may be missing something.
 - **The best option known now.** A decision is reworked when the prototype shows a problem, so a proposal
@@ -62,8 +64,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
 - **Build for what is decided now.** No option or abstraction for a change that might come.
 - **No new dependency** without the owner's yes: the owner will rebuild the prototype by hand.
 - **Docs say "the owner"**, never he, she or they.
-- **Never read, print or commit secrets** or credential files. `tmp/` and `target/` stay gitignored; `tmp/`
-  is scratch and is deleted without warning.
+- **Never read, print or commit secrets** or credential files. `tmp/`, `target/` and `.agent/` stay
+  gitignored; `tmp/` is scratch and is deleted without warning; `.agent/` holds the agent's own notes, kept.
 
 ## Checks before every commit
 

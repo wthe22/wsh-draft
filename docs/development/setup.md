@@ -16,6 +16,7 @@ No `rust-toolchain.toml`: a pinned toolchain file makes rustup download a separa
 ## The repository
 
 ```
+.agent/             the agent's own notes; not in git
 Cargo.toml          workspace: members crates/*, shared package fields, lint levels
 clippy.toml         lint thresholds of the code rules
 crates/proto/       package wsh-proto: the agent's prototype
