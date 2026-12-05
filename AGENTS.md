@@ -74,6 +74,8 @@ they pass. Prototype work checks `wsh-proto` alone, so the owner's unfinished co
   touch a file another task owns.
 - Commit by path, so you take only your own files: `git commit -m "…" -- <your files>`. Name a renamed file by
   its new name; `git rm` a deleted one.
+- A new script: `git add` it, `git update-index --chmod=+x` it, and commit with `git commit -i -m "…" -- <files>`;
+  a plain path list commits it as not executable.
 - Do not push or rewrite history unless asked.
 
 ## When you find a mistake
