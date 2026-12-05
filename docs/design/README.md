@@ -5,7 +5,8 @@ experience comes first: the data model, lexer, parser and engine of [the prototy
 are designed afterwards, to make it real.
 
 The agent proposes one step at a time; the owner answers each open choice in the step's file. What the owner
-settles as part of the language is written into [`../spec/`](../spec/README.md) by the owner.
+settles as part of the language is written into [`../spec/`](../spec/README.md) by the agent, as the owner
+decided it.
 
 Every proposal the owner accepts or rejects is recorded in [decisions.md](decisions.md) with what was weighed
 at the time, so a rejected idea is not proposed again unless the owner reopens it.

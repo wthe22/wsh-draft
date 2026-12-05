@@ -86,7 +86,7 @@ width as `{"Name":L;W 12}`.
 
 | Source | In a command | In a calculation | In a string |
 |---|---|---|---|
-| [Formula functions](../spec/functions/excel.md), [strings](../spec/types/string.md) | | `$name` | `{name}` |
+| [Formula functions](../spec/functions/excel.md), [strings](../spec/types/string/README.md) | | `$name` | `{name}` |
 | `wsh-spec.sh`, most samples | `${name}` | `{name}` | `{name}` |
 | `wtok` `blocks.sh` | `${args.1}` | `n` | `{loops}` |
 
@@ -98,7 +98,7 @@ The samples also use `PWD` (kept by `cd`), `args`, and `SOFTWARE` (a script's me
 ## Formulas alone
 
 [Formula functions](../spec/functions/excel.md): a formula for a computed column starts with `=`, and `$self`
-is the current row:
+is the current row (inferred; `sum($self.subtotal)` reads it as a whole column instead):
 
 ```
 = $self.price * $self.qty

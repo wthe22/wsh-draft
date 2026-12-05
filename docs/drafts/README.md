@@ -23,11 +23,11 @@ Newest first. Paths outside this repository are under `D:\workspace\software\`.
 
 | Source | Dates | Holds |
 |---|---|---|
-| [`docs/spec/`](../spec/README.md) | 2026-07 | The owner's latest pages: integers, strings, `set`, `if`, `match`, `fn`, formula functions |
+| The owner's spec pages, written into [`docs/spec/`](../spec/README.md) | 2026-07 | The owner's latest pages: integers, strings, `set`, `if`, `match`, `fn`, formula functions |
 | `wsh3/spec/wsh spec.md` | 2026-06 | An earlier string page |
 | `wsh3/src/src_v2/` | 2026-01 to 06 | Lexer, data types, argument parser: the owner's and the AI's side by side |
-| `wsh3/samples/argparse-v1.sh` | 2026-03 | How a script declares its arguments |
-| `wsh3/samples/v1/` | 2026-01 | Sample scripts, with the same programs in Batch and Python to compare; `wsh-spec.sh` is an overview of the whole language |
+| [`samples/argparse-v1.sh`](../../samples/argparse-v1.sh), from `wsh3/samples/` | 2026-03 | How a script declares its arguments |
+| [`samples/v1/`](../../samples/v1/), from `wsh3/samples/v1/` | 2026-01 | Sample scripts, with the same programs in Batch and Python to compare; `wsh-spec.sh` is an overview of the whole language |
 | `wtok/` | 2026-01 to 03 | Tokenizer and parser experiments over the same samples, with `.tok` and `.ast` dumps; CSV reading experiments |
 | `wsh3/src/src_v1/` | 2025-09 to 2026-01 | A line-by-line shell that runs |
 | `wsh3/tmp/v1/conf spec/`, `conf sample/` | 2025-02 to 10 | wconf, the configuration format, and sample files in it |

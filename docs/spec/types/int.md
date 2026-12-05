@@ -1,5 +1,7 @@
 # Integers
 
+**Source:** the owner's integer page (2026-07-05).
+
 ## TLDR
 - Whole numbers, hexadecimal (`0x`), octal (`0o`), binary (`0b`)
 - Positive, negative, zero

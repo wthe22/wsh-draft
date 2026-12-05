@@ -6,18 +6,20 @@ agent's prototype and the owner's own code ([setup](development/setup.md#the-rep
 | Folder | Contains | Written by |
 |---|---|---|
 | [`design/`](design/README.md) | The coding experience, from the product down to each area of the language: proposals, open choices, the owner's answers | the agent; the owner decides |
-| [`spec/`](spec/README.md) | The language as the owner designs it: the syntax and meaning of each type, statement and function | the owner |
+| [`spec/`](spec/README.md) | The language as the owner decided it: the syntax of each type, statement and function, with notes where needed | the agent, from the owner's decisions |
+| [`scratchpad/`](scratchpad/README.md) | Designing the spec: ideas, alternatives, examples, pages in progress; nothing decided | the owner and the agent |
 | [`prototype/`](prototype/README.md) | The prototype's parts in order, each part's proposal, its open choices and its review state | the agent; the owner reviews |
 | [`development/`](development/README.md) | How the code is set up, built and checked, and the rules every line of code follows | both |
 | [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md) | — |
 | [`drafts/`](drafts/README.md) | What the owner designed in the earlier drafts, who wrote which code, and where the drafts conflict. Read before discussing a subject | the agent, from the owner's drafts; the owner checks |
 
-Where is a statement written? What a wsh script means, as the owner decided it: `spec/`. How writing wsh
+Where is a statement written? What a wsh script means, as the owner decided it: `spec/`. An idea for the
+spec, not decided: `scratchpad/`. How writing wsh
 should feel, or a language choice still open: `design/`, in its step. How the interpreter is built, or a
 choice about it: `prototype/`, in its part. How the code is set up or checked: `development/`. Something only
 an earlier draft had: `drafts/`.
 
-A choice the owner settles in a review is written into `spec/` by the owner when it is part of the language,
+A choice the owner settles in a review is written into `spec/` by the agent when it is part of the language,
 and stays in its design step or prototype part otherwise.
 
 ## Writing rules

@@ -20,7 +20,8 @@ Cargo.toml          workspace: members crates/*, shared package fields, lint lev
 clippy.toml         lint thresholds of the code rules
 crates/proto/       package wsh-proto: the agent's prototype
 crates/wsh/         package wsh: the owner's code
-docs/               spec/, prototype/, development/, reference/, drafts/ (docs/README.md)
+docs/               spec/, scratchpad/, design/, prototype/, development/, reference/, drafts/ (docs/README.md)
+samples/            the owner's sample scripts from the earlier drafts
 tools/              check, check-size
 ```
 

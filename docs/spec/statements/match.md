@@ -1,5 +1,7 @@
+# Match
 
-## Match
+**Source:** the owner's `match` page (2026-07-05).
+
 Syntax:
 ```
 match (value) {

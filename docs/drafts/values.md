@@ -41,7 +41,7 @@ From `dtypes.ini`, `testing.ini` and the [integer page](../spec/types/int.md):
 
 ## Strings
 
-From the [string page](../spec/types/string.md), the newest.
+From the [string page](../spec/types/string/README.md), the newest.
 
 | Kind | Written | Escapes |
 |---|---|---|
