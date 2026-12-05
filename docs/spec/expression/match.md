@@ -41,6 +41,9 @@ match $(input -m "1 + 1 = ?") {
 
 ## Notes
 
+> **Not decided:** the page writes `match (value)`, with parentheses. Whether `match` drops them as `if`
+> does ([if](if.md)) is not decided.
+
 > **Inferred:** from the example, an arm is one command or a `{ }` block, arms are separated by commas, and
 > `match` takes a command's result directly.
 

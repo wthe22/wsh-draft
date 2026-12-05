@@ -30,7 +30,7 @@ Without any new feature, a list is built by hand:
 ```
 set names = []
 for o in orders {
-    if (o.paid > 0) { set names += o.name.to_uppercase() }
+    if o.paid > 0 { set names += o.name.to_uppercase() }
 }
 ```
 
@@ -39,7 +39,7 @@ so a `for` gives the list of its body's values, one per round; `continue` skips 
 
 ```
 set names = for o in orders {
-    if (o.paid == 0) { continue }
+    if o.paid == 0 { continue }
     o.name.to_uppercase()
 }
 ```
@@ -52,7 +52,7 @@ it does (`for f in files { echo $f }`) still builds a list, which is thrown away
 
 ```
 set names = for o in orders {
-    if (o.paid > 0) { yield o.name.to_uppercase() }
+    if o.paid > 0 { yield o.name.to_uppercase() }
 }
 ```
 
