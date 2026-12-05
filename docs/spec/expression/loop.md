@@ -6,7 +6,7 @@
 
 **Source:** the owner, 2026-12-05.
 
-wsh has no `while`: it is easy to get wrong for beginners.
+wsh has no `while`.
 
 ## Discussion
 

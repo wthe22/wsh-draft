@@ -8,7 +8,8 @@ wsh is for and the qualities it keeps: [product](../design/product.md).
 Sections in this order. Spec is always there; the others only when they hold something.
 
 - **Spec:** only what the owner decided, in the owner's terms and as close to the owner's words as possible,
-  with its source. "Nothing decided yet" when empty.
+  with its source. It reads alone: what wsh is and does, stated plainly, with no reasons or history; every
+  decision is here, even one reached in the Discussion. "Nothing decided yet" when empty.
 - **Parsing:** how the decided syntax is read, as the owner decided it.
 - **Notes:** what the agent adds about Spec and Parsing. Each note says what it is:
 

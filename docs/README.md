@@ -27,5 +27,7 @@ part. How the code is set up or checked: `development/`. The earlier drafts outs
   keeps the past; the earlier drafts are described in each spec file's Discussion and in `drafts/`.
 - **Plain.** As simple and plain as it can be without losing core information or becoming ambiguous; no
   explanation that is not needed. A long file is fine when it is plain.
+- **Decisions first.** A doc that holds decisions states them first and plainly, so they read alone; reasons
+  and discussion come after. A reader never has to go through a discussion to learn what was decided.
 - **One home per fact.** Link instead of repeating.
 - **Names over numbers.** Refer to a file or a section by its name.

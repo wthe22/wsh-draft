@@ -5,7 +5,10 @@ parts of one: [expansions](expansions.md).
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-05.
+
+The language does not tell creating a variable from changing one. A misspelt name is caught by tools:
+[lsp](../../tooling/lsp.md).
 
 ## Discussion
 

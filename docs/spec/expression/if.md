@@ -21,7 +21,7 @@ if condition {
 **Source:** the owner, 2026-12-05.
 
 - No parentheses around the condition.
-- `{ }` is always required: a reliable marker of where the condition ends.
+- `{ }` is always required; it marks where the condition ends.
 - `if` gives a value, so it can be used in computations.
 
 ## Discussion
