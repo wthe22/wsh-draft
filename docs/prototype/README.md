@@ -26,7 +26,7 @@ Built in this order, one at a time. The owner may reorder, merge or split them.
 
 1. **Proposal.** The agent writes the part's file here (`architecture.md`, `data-model.md`, …): what the
    part does, the words it brings, each open choice with its options and a recommended default, and what it
-   leaves to later parts. About 150 lines, so it is read in one sitting.
+   leaves to later parts. Read in one sitting.
 2. **Proposal review.** The owner answers each choice in the file. A choice that is part of the language also
    goes into [`../spec/`](../spec/README.md), written by the agent as the owner decided it.
 3. **Code.** Once the owner approves the proposal, the agent builds the part in `crates/proto/` with its

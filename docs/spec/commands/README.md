@@ -1,0 +1,49 @@
+# Commands
+
+What a command is, and the builtin commands of the drafts. Statements, which can be used in computations:
+[statements](../statements/README.md).
+
+## Spec
+
+**Source:** the owner, 2026-12-05.
+
+A command cannot be used in computations: `echo`, `clear`, `input`.
+
+## Notes
+
+> **Inferred:** `argparse` is a command. The owner listed it among the commands before commands and
+> statements were split, and has not placed it since.
+
+## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| Commands (cannot be used in computations) apart from statements (can be) | accepted | 2026-12-05 | The owner's proposal; the owner thinks it necessary |
+
+Open: what "used in computations" means ([commands and expressions](../core/commands-and-expressions.md#open)).
+
+### In the earlier drafts
+
+**Builtins:**
+
+| Source | Commands |
+|---|---|
+| `wsh-spec.sh` | `clear`, `echo [-n] [-c] [strings]`, `set`, `unset var`, `sleep ms`, `read`, `exit`, `random`, `true`, `false`; marked with `?`, not settled: `pause`, `call`, `pass` |
+| v1 code (runs) | `cd [path]`, `clear`, `echo [-n] [strings]`, `exit [status]`, `help [command]`, `read variable`, `run script`, `set key op value`, `sleep ms` |
+| the samples | `call fn args`, `return`, `input -m "1 + 1 = ?"`, `glob [-d] pattern`, `mkdir`, `pause`, `echo -e`, `echo -c <bg><fg>` (colours by two hex digits), `argparse` |
+
+`sleep` takes milliseconds. What the `?` on `pause?`, `call?` and `pass?` means is not written.
+
+**The shape of a command.** Each v1 command is one record (the owner's template, inferred):
+
+- **Name, usage and description**, which `help` prints: `echo [-n] [strings]`, "Display a line of text".
+- **Its own exit statuses:** 0 success, 1 failure, 2 invalid argument, and 3 onward for its own failures
+  (`set`: incompatible types 3, division by zero 4; `run`: cannot open 3).
+- **Its arguments declared once**, read into a typed record before the command runs; a bad argument prints
+  `name: message` and returns 2. How a command declares them: [argparse](argparse.md).
+
+**Running a program.** In the v1 engine, a line whose first word is not a builtin runs as a program, with the
+values as text, sharing wsh's input and output; its exit status is returned
+([engine](../../drafts/engine.md#engine-v1)).

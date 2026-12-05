@@ -1,32 +1,29 @@
 # wsh — Documentation
 
 Documentation for wsh, a new scripting language, and for its two implementations in this repository: the
-agent's prototype and the owner's own code ([setup](development/setup.md#the-repository)).
+agent's prototype and the owner's own code ([setup](development/setup.md#the-repository)). Samples, and the
+scratchpad for trying code: [`../samples/`](../samples/README.md).
 
 | Folder | Contains | Written by |
 |---|---|---|
-| [`design/`](design/README.md) | The coding experience, from the product down to each area of the language: proposals, open choices, the owner's answers | the agent; the owner decides |
-| [`spec/`](spec/README.md) | The language as the owner decided it: the syntax of each type, statement and function, with notes where needed | the agent, from the owner's decisions |
-| [`scratchpad/`](scratchpad/README.md) | Designing the spec: ideas, alternatives, examples, pages in progress; nothing decided | the owner and the agent |
+| [`design/`](design/README.md) | What wsh is for (the product), how a design step is proposed and decided, and the verdicts on the product and the repository | the agent; the owner decides |
+| [`spec/`](spec/README.md) | The language, one file per subject: what the owner decided, its parsing rules, notes, and the discussion | the agent; the decided parts only from the owner's decisions |
 | [`prototype/`](prototype/README.md) | The prototype's parts in order, each part's proposal, its open choices and its review state | the agent; the owner reviews |
 | [`development/`](development/README.md) | How the code is set up, built and checked, and the rules every line of code follows | both |
 | [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md) | — |
-| [`drafts/`](drafts/README.md) | What the owner designed in the earlier drafts, who wrote which code, and where the drafts conflict. Read before discussing a subject | the agent, from the owner's drafts; the owner checks |
+| [`drafts/`](drafts/README.md) | What the earlier drafts hold outside any subject: their sources, who wrote which code, the code as built, wconf and wdocs | the agent, from the owner's drafts; the owner checks |
 
-Where is a statement written? What a wsh script means, as the owner decided it: `spec/`. An idea for the
-spec, not decided: `scratchpad/`. How writing wsh
-should feel, or a language choice still open: `design/`, in its step. How the interpreter is built, or a
-choice about it: `prototype/`, in its part. How the code is set up or checked: `development/`. Something only
-an earlier draft had: `drafts/`.
-
-A choice the owner settles in a review is written into `spec/` by the agent when it is part of the language,
-and stays in its design step or prototype part otherwise.
+Where is a statement written? What wsh is for: `design/product.md`. Anything about one subject of the
+language (what the owner decided, its parsing rules, a proposal, an open choice, what the earlier drafts
+had): that subject's file in `spec/`. How the interpreter is built, or a choice about it: `prototype/`, in its
+part. How the code is set up or checked: `development/`. The earlier drafts outside any subject: `drafts/`.
 
 ## Writing rules
 
 - **Say "the owner".** Never refer to the owner as he, she, they or it.
 - **No history.** A doc states how things are or should be, never "was / now / fixed in / renamed from". Git
-  keeps the past; `drafts/` describes the earlier drafts.
-- **Small files.** About 150 lines at most. Split by subject, in a folder with a `README.md` that indexes it.
+  keeps the past; the earlier drafts are described in each spec file's Discussion and in `drafts/`.
+- **Plain.** As simple and plain as it can be without losing core information or becoming ambiguous; no
+  explanation that is not needed. A long file is fine when it is plain.
 - **One home per fact.** Link instead of repeating.
 - **Names over numbers.** Refer to a file or a section by its name.

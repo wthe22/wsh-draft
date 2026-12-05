@@ -49,8 +49,8 @@ The next step writes each job as a short script, the way it should read.
 | Build command-line tools: declared arguments, help text for free | the argparse samples |
 | One-liners at a prompt | — |
 | **Computation** | |
-| Compute with numbers and dates; spreadsheet-style functions | the contrast ratios, the excel page |
-| Formulas inside other programs: a spreadsheet cell, an app's rule, a custom language built on wsh's syntax | the excel page's `= $self.price * $self.qty` |
+| Compute with numbers and dates; spreadsheet-style functions | the contrast ratios, the Excel sample |
+| Formulas inside other programs: a spreadsheet cell, an app's rule, a custom language built on wsh's syntax | the Excel sample's `= $self.price * $self.qty` |
 
 **Possible later, not designed for now:** long-running services, servers, GUIs.
 
@@ -60,7 +60,7 @@ matters; running existing bash or Batch scripts (wsh is a new language, not a co
 ## Scripting and computation
 
 Both jobs share one language, but read code differently: scripting statements first, computation
-expressions first. How the two meet is its own step, [commands and formulas](README.md#steps).
+expressions first. How the two meet is its own step, [commands and expressions](../spec/core/commands-and-expressions.md).
 
 ## Why another language
 

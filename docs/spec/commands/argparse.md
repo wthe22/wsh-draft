@@ -1,33 +1,17 @@
-# Commands and arguments in the drafts
+# argparse
 
-The builtin commands, the shape of a command, and the argument parser that reads a command's arguments.
-`set` is on [values](values.md#set).
+Declaring the arguments a command or function takes, and parsing them.
 
-## Builtins
+## Spec
 
-| Source | Commands |
-|---|---|
-| `wsh-spec.sh` | `clear`, `echo [-n] [-c] [strings]`, `set`, `unset var`, `sleep ms`, `read`, `exit`, `random`, `true`, `false`; marked with `?`, not settled: `pause`, `call`, `pass` |
-| v1 code (runs) | `cd [path]`, `clear`, `echo [-n] [strings]`, `exit [status]`, `help [command]`, `read variable`, `run script`, `set key op value`, `sleep ms` |
-| the samples | `call fn args`, `return`, `input -m "1 + 1 = ?"`, `glob [-d] pattern`, `mkdir`, `pause`, `echo -e`, `echo -c <bg><fg>` (colours by two hex digits), `argparse` |
+Nothing decided yet.
 
-`read` reads one line from the input; the samples write it as a value, `set year = $(read)`. `sleep` takes
-milliseconds.
+## Discussion
 
-## The shape of a command
+### In the earlier drafts
 
-Each v1 command is one record (owner's template, inferred):
-
-- **Name, usage and description**, which `help` prints: `echo [-n] [strings]`, "Display a line of text".
-- **Its own exit statuses:** 0 success, 1 failure, 2 invalid argument, and 3 onward for its own failures
-  (`set`: incompatible types 3, division by zero 4; `run`: cannot open 3).
-- **Its arguments declared once**, read into a typed record before the command runs; a bad argument prints
-  `name: message` and returns 2.
-
-## The argument parser
-
-The owner's `spec.rs`, tested in `test_argparser.rs` by describing `reddit` (an example), `apt-get` and
-`pacman`.
+**The argument parser** is the owner's `spec.rs`, tested in `test_argparser.rs` by describing `reddit` (an
+example), `apt-get` and `pacman`. The code as built: [engine](../../drafts/engine.md#argument-parser-v2).
 
 **Flags.** Each has a name (the key its value is read by), short letters and long names with aliases
 (`-m`, `-M`, `--male`), a value name for help (`AGE`), and a description. Kinds:
@@ -61,10 +45,8 @@ after the first positional.
 number flag, a number flag with letters, a flag with no letters, flag and positional subcommand triggers
 mixed, subcommands with no trigger, a subcommand whose trigger flag does not exist.
 
-## In a script
-
-`argparse-v1.sh` declares a function's arguments with an `argparse` command, then parses `${args}` with the
-spec:
+**In a script.** `argparse-v1.sh` declares a function's arguments with an `argparse` command, then parses
+`${args}` with the spec:
 
 ```
 fn reddit-post {
@@ -88,6 +70,8 @@ reddit-post "Question" anon -M 26 "Am I wrong?"
   its value name.
 - **`key=value` arguments** as `dd` takes them: `--kv { "input_file": "store [|if] FILE", … }`, so
   `dd if=/dev/sda of=/dev/sdb bs=4M status=progress` reads; `--kv-sep " ="` sets the separators.
-- **Words seen once:** `toggle` and `opt` before the kind (`"toggle opt [a|]"`, `ping`), and
+- **Words seen once, not explained:** `toggle` and `opt` before the kind (`"toggle opt [a|]"`, `ping`), and
   `--group-subcommands-as "operation"` (`pacman`).
 - **The parsed result** is a mapping, read as `$args.status` and matched with `match`.
+
+**Probably a slip:** `test_argparser.rs` gives `apt-get` the positionals of `reddit`.

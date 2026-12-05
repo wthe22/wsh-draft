@@ -12,18 +12,10 @@ The owner's: `wtok/src/tokenizer.rs`, copied with small renames into `src_v1/uti
   names the character offset.
 - **A token is a type and its text**, with no position. Types: `Comment`, `Whitespace`, `Newline`, `Number`,
   `String`, `Substitution`, `FStringStart`, `FStringPart`, `FStringEnd`, `OpenOp`, `CloseOp`, `Op`.
-- **A plain word ends** at `#`, a space or tab, a newline, any bracket, `$`, `.`, `,`, `:`, `;` or `"`. So
-  `orders.csv` is three tokens: `orders`, `.`, `csv`.
-- **A number** starts with a digit and holds digits, one `.`, and `_` (not at its end). When it fails, the
-  same characters are read again as a word: `2026-06-29` is the number `2026` and the word `-06-29`.
-- **`$` or `$..`** must be followed by `"` (a string with values), `{` (a variable), `(` (a command) or `[` (a
-  calculation); anything else is an error.
-- **Inside `${ }`:** names, `.` between them, and nested `{ }` for a key taken from a variable.
-- **Inside `$( )`:** a whole command line, which may span lines, with every token of the top level.
-- **Inside `$[ ]`:** numbers, `( )`, `{name}` variables, `$` expansions, and `+ - * / % ^`; anything else
-  is an error.
-- **Inside `$"…"`:** text parts and `{…}` variables; `{{` is a literal `{`.
-- **Quotes:** `"…"` with `\` escapes, and `'…'` read as text exactly as written. Newlines are LF or CRLF.
+- **How it reads each kind of token** is in that scope's spec file, under Discussion:
+  [words](../spec/core/words.md), [numbers](../spec/types/int.md),
+  [expansions](../spec/core/expansions.md), [strings](../spec/types/string.md),
+  [newlines](../spec/core/lines.md).
 
 ## Parser
 
@@ -32,8 +24,7 @@ The owner's: `wtok/src/tokenizer.rs`, copied with small renames into `src_v1/uti
   and commented out: `If`, `Loop`, `Conditional`.
 - **The AI's** (`wtok/src/parser.rs`): an argument is a string, a number, a substitution, or a string with
   values whose parts are text and variable expressions (`{server.vanilla}`). Blocks are not parsed.
-- **Neither joins tokens into words:** the owner's gives `orders.csv` as three arguments, the AI's as
-  `orders` and `csv`. How a word holding `.` or `:` stays one argument is not designed yet.
+- **Neither joins tokens into words:** [words](../spec/core/words.md).
 
 ## Engine (v1)
 
@@ -45,7 +36,7 @@ line typed.
 - **Per line:** split it into values and expand variables in the same pass; the first value names the
   command.
 - **A builtin** gets the values; its table holds a function, usage and description for each
-  ([arguments](arguments.md#the-shape-of-a-command)).
+  ([commands](../spec/commands/README.md#in-the-earlier-drafts)).
 - **Anything else runs as a program** with the values as text, sharing wsh's input and output; its exit
   status is returned.
 - **Variables** live in one flat map; `cd` keeps `PWD`.
@@ -56,7 +47,7 @@ line typed.
 - **`Scalar`** is `Str`, `Int` (64-bit), `Float` (64-bit) or `Bool`; **`Key`** is `Str` or `Int`.
 - **Into Rust types** through `TryFrom`, failing with a `ConversionError`: incompatible type, out of range,
   parse failed, empty string, more than one character (for `char`).
-- **Truthiness:** `false`, `0`, `0.0`, `""`, an empty list and an empty map are false.
+- **What counts as false:** [bool](../spec/types/bool.md).
 - Not yet built: date, time, datetime, none.
 - `string.rs` holds only the owner's note of what is to come: unquoted, single-quoted, double-quoted and
   backquoted strings, and multi-line ones.
@@ -66,7 +57,7 @@ line typed.
 The owner's `spec.rs` holds the spec types and compiles a spec into lookup tables (`SpecMap`): every name
 gets an id, flags are found by letter or long name, and each name gets its action. The AI's `ai_spec.rs`,
 `ai_parser.rs` and `ai_tokenizer.rs` compile and parse a full command line. The design:
-[arguments](arguments.md#the-argument-parser).
+[argparse](../spec/commands/argparse.md).
 
 ## Where the AI code leaves the design
 

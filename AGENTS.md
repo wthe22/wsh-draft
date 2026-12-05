@@ -18,12 +18,12 @@ Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`,
 |---|---|
 | Any task: which design step is next, how a step is reviewed | `docs/design/README.md` |
 | What wsh is for and which qualities win (every design and code task) | `docs/design/product.md` |
-| Before proposing anything: what was accepted and rejected, and why | `docs/design/decisions.md` |
-| Before discussing or proposing on a subject: what the owner's earlier drafts hold on it | `docs/drafts/README.md` |
+| Before proposing anything: what was accepted and rejected, and why | the subject's file in `docs/spec/` (its Discussion); `docs/design/decisions.md` for the product and the repository |
+| Before discussing or proposing on a subject: what the owner decided and what the earlier drafts hold on it | the subject's file in `docs/spec/` |
 | Prototype work: which part is next, how a part is reviewed | `docs/prototype/README.md` |
-| What the language is, as the owner decided; how the spec is written | `docs/spec/README.md` |
-| Designing the spec: ideas and alternatives, nothing decided | `docs/scratchpad/README.md` |
-| The owner's sample scripts from the earlier drafts | `samples/README.md` |
+| The language as the owner decided it; how a spec file is written | `docs/spec/README.md` |
+| The owner's samples, and the scratchpad for trying code | `samples/README.md` |
+| What the earlier drafts hold outside any subject: sources, the code as built, wconf, wdocs | `docs/drafts/README.md` |
 | Writing code | `docs/development/code-rules.md` |
 | Setting up, building, running checks | `docs/development/setup.md` |
 | Where a doc belongs, how docs are written | `docs/README.md` |
@@ -34,21 +34,22 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
 
 - **`crates/wsh/` is the owner's code.** Never edit, format or "fix" it, unless the owner asks for that
   change in words. Read it and review it when asked; propose a change as text.
-- **`docs/spec/` holds only what the owner decided.** The agent writes it from the owner's decisions, in the
-  owner's terms. Nothing inferred, guessed or interpreted is written as spec: when added, it is a note that
-  says which (`docs/spec/README.md`). A proposal, or a choice the spec leaves open, goes into its design step
-  (`docs/design/`), prototype part (`docs/prototype/`) or the scratchpad (`docs/scratchpad/`).
+- **A spec file's Spec section holds only what the owner decided.** The agent writes it from the owner's
+  decisions, in the owner's terms. Nothing inferred, guessed or interpreted is written as spec: when added, it
+  is a note that says which (`docs/spec/README.md`). A proposal or an open choice on the language goes into
+  its subject file's Discussion; a choice about the interpreter, into its prototype part (`docs/prototype/`).
 - **One step at a time, at the owner's pace.** Work only on the design step or prototype part the owner has
   started, and only on its current stage (proposal, then code once the proposal is approved). Never build
   ahead, never start the next one, and keep each small enough for the owner to review in one sitting.
 - **Do not decide design.** An open choice is written in the proposal with its options and a recommended
   default, and the owner decides it in review. Code follows the approved proposal only.
-- **Record every verdict.** Each proposal the owner accepts or rejects goes into `docs/design/decisions.md`
-  with what was weighed at the time, in the same change. Never propose a rejected option again unless the
+- **Record every verdict.** Each proposal the owner accepts or rejects is recorded with what was weighed at
+  the time, in the same change: a language verdict in its subject's spec file (Discussion), a verdict on the
+  product or the repository in `docs/design/decisions.md`. Never propose a rejected option again unless the
   owner reopens it.
-- **Read the owner's designs first.** Before proposing on a subject, read what the owner already wrote on
-  it: `docs/spec/`, and its page in `docs/drafts/`. Something the drafts leave out or contradict is asked,
-  not assumed: `docs/drafts/conflicts.md` lists what is known.
+- **Read the owner's designs first.** Before proposing on a subject, read its file in `docs/spec/`: what the
+  owner decided, and in its Discussion what the earlier drafts hold. Something the drafts leave out or
+  contradict is asked, not assumed.
 - **Ask the owner's view first.** When an argument of the owner's seems wrong or makes no sense, ask what
   the owner has in mind before arguing against it: either side may be missing something.
 - **The best option known now.** A decision is reworked when the prototype shows a problem, so a proposal

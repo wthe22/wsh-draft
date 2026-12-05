@@ -1,7 +1,8 @@
 # Decisions
 
-Every proposal the owner has accepted or rejected, with what was weighed at the time. A rejected proposal is
-not proposed again unless the owner reopens it. Read this before proposing anything.
+Every proposal on the product and the repository the owner has accepted or rejected, with what was weighed
+at the time. A verdict on the language is in the Discussion of its subject's [spec](../spec/README.md) file.
+A rejected proposal is not proposed again unless the owner reopens it. Read this before proposing anything.
 
 Every verdict has its reason, so a later reader knows what was considered. A reason is the owner's own where
 the owner gave one; otherwise it is the reasoning of the proposal the owner accepted. The text of what is
@@ -13,6 +14,16 @@ accepted lives in its step's file; this log keeps the verdicts and their reasons
 |---|---|---|---|
 | One repository, two crates: `crates/proto` (the agent's prototype), `crates/wsh` (the owner's code) | accepted | 2026-12-05 | One repository to manage; each crate builds and is checked alone; the owner's code reaches the prototype only through a dependency written in plain sight; the prototype is deleted as one folder |
 | One crate, the two partitioned as modules | rejected | 2026-12-05 | Unfinished code in one half would stop the other compiling and fail its checks; the owner's code could use the prototype's unseen |
+| `docs/spec/` written by the agent, holding only what the owner decided; anything inferred, guessed or interpreted written as a labelled note | accepted | 2026-12-05 | The owner's instruction |
+| The owner's sample scripts copied into `samples/` | accepted | 2026-12-05 | The owner wants them in this repository |
+| The Excel functions page as a sample, not spec | accepted | 2026-12-05 | It does not belong in the spec (the owner) |
+| One spec file per subject, holding what the owner decided, its parsing rules, notes and the discussion; folders `core/`, `commands/`, `statements/`, `expression/`, `types/` | accepted | 2026-12-05 | Everything about one subject in one place (the owner) |
+| `if` and `match` in a `control/` folder | rejected | 2026-12-05 | They give a value ([if](../spec/expression/if.md#verdicts)) |
+| `fn` in a cross-cutting `core/` file | rejected | 2026-12-05 | The owner places it with the commands for now, then among the statements with `set`, as they can be used in computations; a prototype, adjusted along the way (the owner) |
+| Language verdicts in their spec file's Discussion; this log keeps the product and the repository | accepted | 2026-12-05 | The agent's proposal, with the layout; the owner changed other parts of the layout, not this |
+| The drafts' write-up split into the spec files' Discussions; `drafts/` keeps what belongs to no subject | accepted | 2026-12-05 | The agent's proposal, with the layout; the owner changed other parts of the layout, not this |
+| A docs folder for scratch: `docs/scratchpad/` | rejected | 2026-12-05 | Not a doc: a scratchpad for samples, in `samples/scratchpad/` (the owner) |
+| Docs of about 150 lines at most | rejected | 2026-12-05 | The owner never set it; a long doc is fine when it is as simple and plain as it can be, without losing core information or becoming ambiguous (the owner) |
 
 ## Product
 

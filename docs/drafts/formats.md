@@ -1,7 +1,7 @@
 # Formats in the drafts
 
 wconf, the configuration format, and wdocs, the document format. wsh shares their values
-([values](values.md)), and a wsh script can hold their data.
+([types](../spec/types/README.md)), and a wsh script can hold their data.
 
 ## wconf
 
@@ -27,7 +27,7 @@ file).
   unique. The newest samples align the colons: `name    : Easy`.
 - **Comments:** `#` on its own line; the newest samples also use `//`.
 - **A key with no value** starts a bullet list below it, items as `- value`, indented.
-- **Inline lists and mappings** as in [values](values.md#lists-and-mappings); values may span lines.
+- **Inline lists and mappings** as in [list](../spec/types/list.md) and [map](../spec/types/map.md); values may span lines.
 - **Strings:** unquoted (typed by its look, no escapes, quotes inside kept), `"…"` (always a string, with
   escapes), `` `…` `` (always a string, no escapes), and multi-line forms whose first line sets the
   indentation to trim; a long unquoted string may be wrapped over lines.
@@ -67,7 +67,7 @@ fields: {
   text, not as a number.
 
 The samples hold values the syntax pages do not cover yet: `sell: 28,500` (a thousands separator) and
-`cost: 22,500?` (a value marked uncertain): see [conflicts](conflicts.md#not-explained).
+`cost: 22,500?` (a value marked uncertain), not explained.
 
 ## wdocs
 
