@@ -31,7 +31,7 @@ wsh has no `while`: it is easy to get wrong for beginners.
 
   ```
   loop 3 {
-      n = n * 2
+      set n = $n * 2
   }
   ```
 

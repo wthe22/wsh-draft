@@ -11,16 +11,16 @@ Nothing decided yet.
 
 ### The owner's prototypes
 
-[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05) writes names bare inside a block: `n = n * 2`,
-and `n` as the block's value ([blocks](blocks.md#the-owners-prototypes)).
+[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05) reads a variable as `$n`, in a calculation
+(`set n = $n * 2`) and as a block's value ([blocks](blocks.md#the-owners-prototypes)).
 
 ### Open
 
-- **Creating a variable or changing one.** If `n = 1` both creates `n` and changes it, a misspelt name
-  silently creates a new variable: in `nn = n * 2` the loop changes nothing and no error is given. The product
-  wants misspelt names found before running ([product](../../design/product.md#scripts-first-checked-first)).
-  Rust separates the two: `let mut n = 1;` creates, `n = n * 2;` changes, and a misspelt `nn = n * 2;` is an
-  error.
+- **Creating a variable or changing one.** In the prototype `set n = 1` creates `n` and `set n = $n * 2`
+  changes it, in the same form. So a misspelt name silently creates a new variable: with `set nn = $n * 2`
+  the loop changes nothing and no error is given. The product wants misspelt names found before running
+  ([product](../../design/product.md#scripts-first-checked-first)). Rust separates the two: `let mut n = 1;`
+  creates, `n = n * 2;` changes, and a misspelt `nn = n * 2;` is an error.
 
 ### In the earlier drafts
 

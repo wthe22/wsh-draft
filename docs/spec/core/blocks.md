@@ -25,25 +25,28 @@ Nothing decided yet.
 
 ```
 set result = {
-    n = 1
+    set n = 1
     loop 3 {
-        n = n * 2
+        set n = $n * 2
     }
-    n
+    $n
 }
 ```
 
-- A block in a value's place, `set result = { … }`. Its last line, a bare `n`, is its value: `result` is 8
+- A block in a value's place, `set result = { … }`. Its last line, `$n` alone, is its value: `result` is 8
   (inferred).
-- Inside the block, a name is written bare (`n`, `n * 2`) and a value is set without `set` (`n = 1`): see
-  [set](../statements/set.md#open) and [variables](variables.md#open).
+- Inside the block, a value is set with `set` and read as `$n`: see [set](../statements/set.md#the-owners-prototypes)
+  and [variables](variables.md#the-owners-prototypes).
 - `loop 3 { … }` runs its body 3 times: [loop](../expression/loop.md#the-owners-prototypes).
 
 ### Open
 
 - **Which line is the value.** Rust marks it by leaving out the `;`; wsh lines have no `;`. The prototype
-  ends with a bare name, `n`. What a block gives when its last line is a statement such as `set`, or a
-  command such as `echo`, is not decided.
+  ends with a line holding only a value, `$n`. What a block gives when its last line is a statement such as
+  `set`, or a command such as `echo`, is not decided.
+- **A line holding only a value is never run.** In bash, a line `$n` runs whatever `n` holds as a command;
+  the product rules out a value run as code ([product](../../design/product.md#the-qualities)). In the
+  prototype the same line gives the block its value.
 
 ### In the earlier drafts
 
