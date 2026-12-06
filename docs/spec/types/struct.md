@@ -28,7 +28,6 @@ set him = $Person("gpt", 99)                   # name "gpt", age 99
 
 - How a field is written. The owner's prototype: `field name: string = ""`; open: the word `field`, how a
   type and a default are written, whether every field has a default ([drafts](../../drafts/subjects.md#struct)).
-- Methods, written with `fn` inside the struct: under consideration.
 - The danger of fields given by position: with two fields of one type (`width: int`, `height: int`),
   `$Rect(3, 5)` takes them in the order the struct lists them, so a mix-up passes silently. The owner will
   think of something later.
@@ -37,3 +36,7 @@ set him = $Person("gpt", 99)                   # name "gpt", age 99
 
 - **2026-12-06:** a script can define a struct; an instance is made with `$Name(…)`, its fields by name or by
   position; an instance is copied.
+
+## Future ideas
+
+- Methods, written with `fn` inside the struct: under consideration (the owner).

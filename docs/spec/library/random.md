@@ -15,8 +15,7 @@ $random.weighted(WEIGHTS)    The index of an item, picked by the weights in a li
 - Both ends are always included. `int` and `float` are uniform.
 - `weighted` gives the chosen item's index, counted from 0 ([list](../types/list.md)).
 - Every call changes `$random`: it moves to its next state.
-- For now `$random` is built in. The plan is to make it an instance of a [struct](../types/struct.md), once
-  structs are designed.
+- For now `$random` is built in.
 
 ## Examples
 
@@ -44,6 +43,10 @@ echo $random.weighted([1 2 3 4])    # 3: index 3 comes up 4 times in 10
 ## Design principles
 
 - **No traps for beginners.** Both ends of a range are included.
+
+## Future ideas
+
+- `$random` as an instance of a [struct](../types/struct.md), once structs are designed (the owner's plan).
 
 ## Rejected ideas
 

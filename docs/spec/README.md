@@ -20,6 +20,8 @@ left out, except Usage.
 - **Change history:** newest first, one line a day: what the owner decided. The last line sums up the earlier
   drafts.
 - **Design principles:** the ideas the subject follows, one line each.
+- **Future ideas:** ideas the owner keeps for later, not designed yet, one line each, with where each comes
+  from.
 - **Rejected ideas:** what was ruled out by a constraint or a choice, where the idea comes from, and why not.
   A rejected idea is not proposed again unless the owner reopens it.
 

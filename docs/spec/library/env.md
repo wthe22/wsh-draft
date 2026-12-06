@@ -43,7 +43,6 @@ echo $env.PATH        # /usr/local/bin:/usr/bin:/bin
 - The values of `$sh.OS_NAME` and `$sh.OS_VERSION`. The agent recommends `windows`, `linux` and `macos`, as
   Rust's `std::env::consts::OS`, with WSL as `linux`; and the version as the OS reports it (`10.0.26100`).
 - Portable values for the home and temp folders, the user and the computer name.
-- `$sh.FN_NAME`, the name of the function it is read in (the owner's idea).
 - The rest of `$sh` in the owner's prototype: `SCRIPT_PATH`, `LAST_EXIT_CODE`, `PID`, `CONSOLE_WIDTH`,
   `CONSOLE_HEIGHT`, `CONSOLE_BUFFER_LINES`; and whether all of `$sh` is read-only.
 
@@ -58,6 +57,10 @@ echo $env.PATH        # /usr/local/bin:/usr/bin:/bin
 
 - **`$env` is the OS's.** wsh adds nothing to it and renames nothing.
 - **`$args` holds only the arguments**, so going through `$args` never meets the name.
+
+## Future ideas
+
+- `$sh.FN_NAME`, the name of the function it is read in (the owner).
 
 ## Rejected ideas
 

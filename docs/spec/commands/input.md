@@ -65,7 +65,6 @@ set key = $(input --keypress -t 5000 --default y)   # y after 5 seconds
 
 - What happens to text typed before the time runs out. The agent recommends dropping it.
 - The full list of key names, and how Ctrl, Alt and Shift are written with a named key (`ctrl+up`).
-- Reading data, until the end of input or line by line: another command, not designed yet.
 - The exit statuses: above is the drafts' template.
 
 ## Change history
@@ -81,6 +80,11 @@ set key = $(input --keypress -t 5000 --default y)   # y after 5 seconds
 - **`input` only reads.** It shows nothing and parses nothing: `echo -n` shows the prompt, other code parses
   the text.
 - **One line, as typed.** Only the line ending is taken off.
+
+## Future ideas
+
+- A command for reading data, until the end of input or line by line: `input` leaves it to another command
+  (the owner).
 
 ## Rejected ideas
 

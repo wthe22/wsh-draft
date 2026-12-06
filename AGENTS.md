@@ -39,8 +39,9 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
 - **A spec file holds only what the owner decided.** The agent writes it from the owner's decisions, in the
   owner's terms, as a guide (`docs/spec/README.md`). What the agent concluded and the owner has not said is
   tagged *(inferred)* where it stands. A proposal or an open choice on the language is discussed in chat and
-  noted in `.agent/open-in-chat.md`; once open for good, it goes under its subject's Not decided. A choice
-  about the interpreter goes into its prototype part (`docs/prototype/`).
+  noted in `.agent/open-in-chat.md`; once open for good, it goes under its subject's Not decided, and an idea
+  the owner keeps for later under its Future ideas. A choice about the interpreter goes into its prototype
+  part (`docs/prototype/`).
 - **One step at a time, at the owner's pace.** Work only on the design step or prototype part the owner has
   started, and only on its current stage (proposal, then code once the proposal is approved). Never build
   ahead, never start the next one, and keep each small enough for the owner to review in one sitting.

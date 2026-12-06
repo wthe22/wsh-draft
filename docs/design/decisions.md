@@ -28,6 +28,7 @@ accepted lives in its step's file; this log keeps the verdicts and their reasons
 | A spec file as a guide, in sections: Usage (with Details, and exit statuses for a command), Examples, Notes, Not decided, Change history, Design principles, Rejected ideas | accepted | 2026-12-06 | The spec files were ugly and hard to read, a meeting dump; a guide with examples instead (the owner). Replaces the Spec, Parsing, Notes and Discussion sections, and with them language verdicts in the Discussion |
 | A guide per subject, with a separate design record of verdicts, other languages and drafts | rejected | 2026-12-06 | Too long, and still ugly (the owner) |
 | What the earlier drafts hold, by subject, in [`drafts/subjects.md`](../drafts/subjects.md) | accepted | 2026-12-06 | The agent's choice, to keep the guides short, with the layout the owner approved; replaces the drafts' write-up in each spec file's Discussion |
+| A Future ideas section in a spec file, above Rejected ideas | accepted | 2026-12-06 | The owner, for ideas kept for later, such as `break` leaving N loops or a named loop |
 
 ## Product
 
