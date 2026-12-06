@@ -13,15 +13,14 @@ loop {
 ### Details
 
 - wsh has no `while`.
-- `loop` can collect its body's values into a list.
+- `loop` can collect its body's values into a list, one per round, the same form as [for](for.md).
 
 ## Not decided
 
-- `loop 3 { … }`, running its body 3 times, and `skip` in place of `continue` (the owner's prototype,
-  [drafts](../../drafts/subjects.md#loop)). If `skip` is decided, a `continue` inside a `match` arm or a
-  `for` changes with it.
-- How collecting is written. The owner's prototype: `set result = loop 3 { $random.int(1, 6) }` gives a list
-  of 3 numbers.
+- `loop 3 { … }`, running its body 3 times: the owner's prototype `set result = loop 3 { $random.int(1, 6) }`
+  gives a list of 3 numbers ([drafts](../../drafts/subjects.md#loop)).
+- `skip` in place of `continue` (the owner's prototype). If it is decided, a `continue` inside a `match` arm
+  or a `for` changes with it.
 - A `loop` giving a value through `break value`, as in Rust: interesting (the owner). In Rust a block gives
   its last expression and a `loop` its `break` value, because the body's last expression runs every round and
   is thrown away:
