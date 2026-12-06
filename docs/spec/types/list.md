@@ -4,13 +4,21 @@
 
 **Source:** the owner, 2026-12-06.
 
-For now the first item's index is 1. Whether it is 0 or 1 is not settled.
+The first item's index is 0.
 
 ## Notes
 
-> **Not decided:** the [string](string.md#string-operations) page's `"abc"[1, -1] -> "bc"` counts from 0.
+> **Inferred:** the [string](string.md#string-operations) page's `"abc"[1, -1] -> "bc"` fits: one item
+> removed from the start, one from the end. So does `wsh-spec.sh`'s `${var:~1,-1}`, "exclude 1st and last".
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| The first index is 1, for now | replaced | 2026-12-06 | Replaced by 0 the same day |
+| The first index is 0 | accepted | 2026-12-06 | It fits the mental model of how many items to remove from the beginning or the end, as `-1` removes the last item (the owner) |
 
 ### In the earlier drafts
 

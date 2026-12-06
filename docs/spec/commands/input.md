@@ -24,8 +24,8 @@ Reading input from the user: `input`, and `read` in the older drafts.
 
 ## Notes
 
-> **Inferred:** `input` gives text. The `match` example's `2 =>` meets it with a number, which needs a
-> conversion or `"2"` ([match](../expression/match.md)).
+> **Inferred:** `input` gives text. The owner's earlier `match` example's `2 =>` meets it with a number,
+> which needs a conversion or `"2"` ([match](../expression/match.md#the-owners-earlier-example)).
 
 > **Inferred:** a prompt is written by `echo -n`, which is always flushed ([echo](echo.md#spec)):
 >

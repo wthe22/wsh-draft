@@ -5,7 +5,7 @@
 ## Spec
 
 **Source:** the owner's `match` page (2026-07-05), without the parentheses, as the owner decided on
-2026-12-05.
+2026-12-05; the example replaced at the owner's request, 2026-12-06.
 
 Syntax:
 ```
@@ -24,15 +24,10 @@ match value {
 
 Example:
 ```
-match $(input -m "1 + 1 = ?") {
-    2 => echo Correct,
-    11 => {
-        echo ...
-    },
-    _ => {
-        echo Wrong
-        continue
-    },
+match $n {
+    0 => "none",
+    1 => "one",
+    _ => "many",
 }
 ```
 
@@ -43,8 +38,8 @@ match $(input -m "1 + 1 = ?") {
 
 ## Notes
 
-> **Inferred:** from the example, an arm is one command or a `{ }` block, arms are separated by commas, and
-> `match` takes a command's result directly.
+> **Inferred:** from the owner's examples, an arm is a value, one command or a `{ }` block, and arms are
+> separated by commas. The earlier example (below) also takes a command's result directly.
 
 ## Discussion
 
@@ -56,6 +51,25 @@ match $(input -m "1 + 1 = ?") {
 | `match (value) { … }` (the owner's `match` page, 2026-07) | rejected | 2026-12-05 | Parentheses dropped, as in `if` (the owner) |
 
 The verdict that `if` and `match` give a value: [if](if.md#verdicts).
+
+### The owner's earlier example
+
+The example of the owner's `match` page, replaced on 2026-12-06: it used `input -m`, rejected since
+([input](../commands/input.md#verdicts)), and a spec example keeps to syntax that is unlikely to change (the
+owner).
+
+```
+match $(input -m "1 + 1 = ?") {
+    2 => echo Correct,
+    11 => {
+        echo ...
+    },
+    _ => {
+        echo Wrong
+        continue
+    },
+}
+```
 
 ### In the earlier drafts
 

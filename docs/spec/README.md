@@ -9,7 +9,9 @@ Sections in this order. Spec is always there; the others only when they hold som
 
 - **Spec:** only what the owner decided, in the owner's terms and as close to the owner's words as possible,
   with its source. It reads alone: what wsh is and does, stated plainly, with no reasons or history; every
-  decision is here, even one reached in the Discussion. "Nothing decided yet" when empty.
+  decision is here, even one reached in the Discussion. "Nothing decided yet" when empty. An example uses as
+  little else as it can, and nothing likely to change, such as a command still being designed, so it stays
+  right when another subject changes.
 - **Parsing:** how the decided syntax is read, as the owner decided it.
 - **Notes:** what the agent adds about Spec and Parsing. Each note says what it is:
 
