@@ -4,17 +4,35 @@
 
 ## Usage
 
-Nothing decided yet on the form. The drafts write `for <var> in [<list / iter>] { … }`.
+```
+for <var> in <list/iterable> {
+    commands here
+    <optional value>
+}
+```
 
 ### Details
 
-- A `for` gives the list of its body's values, one per round, the same form as [loop](loop.md).
+- Each round, `<var>` holds the next item. It is named bare after `for` and read as `$var` in the body
+  (`{var}` in `$"…"`).
+- The value at the end is optional. With it, the `for` gives the list of these values, one per round, the
+  same form as [loop](loop.md).
 - A round's value is its body's last expression ([blocks](../core/blocks.md)).
-- `skip` skips a round: it adds nothing to the list ([loop](loop.md)).
+- `skip` skips a round: it adds nothing to the list.
+- Over a map, each round gets one key and its value, as a pair ([map](../types/map.md)).
 
 ## Examples
 
 ```
+set num = 0
+for word in [apple banana coconut] {
+    set num += 1
+    echo $"{num}. {word}"
+}
+# 1. apple
+# 2. banana
+# 3. coconut
+
 # the names of the paid orders, in upper case
 set names = for o in $orders {
     if $o.paid == 0 { skip }
@@ -23,19 +41,21 @@ set names = for o in $orders {
 # ["ADA", "LIN"]
 ```
 
-## Notes
-
-- A `for` run only for what it does (`for f in $files { echo $f }`) still builds a list, which is thrown away
-  *(inferred)*.
-
 ## Not decided
 
+- What a `for` with no value at the end gives, and whether a last line that is a command, such as `echo`, is
+  a value.
+- A `for` as a command's argument: `echo for name in $items { … }` is undefined by what is written now (the
+  owner).
+- Taking a pair apart: the owner's prototype writes `set [key, value] = pair` ([set](../statements/set.md)).
+- What `<list/iterable>` covers besides lists and maps: a range, a file's lines.
 - Results other than a list: a map, a sum, the first item that fits.
 - What `break` gives: the list so far, or nothing.
 
 ## Change history
 
-- **2026-12-06:** a `for` collects its body's values into a list, one per round, the same form as `loop` (A).
+- **2026-12-06:** `for <var> in <list/iterable> { … }`, the value at the end optional; a `for` collects its
+  body's values into a list, one per round, the same form as `loop` (A); over a map, pairs.
 - **2026-12-05:** a `for` that gives a value is useful; methods on the list (C) rejected; A and B under
   consideration.
 - **Earlier drafts:** `for <var> in [<list / iter>] { … }`, over a written list, a mapping's keys or a

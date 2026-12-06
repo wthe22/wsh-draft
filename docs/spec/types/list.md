@@ -2,10 +2,14 @@
 
 ## Usage
 
-Nothing decided yet beyond the index.
+```
+[ITEM ITEM ...]
+[ITEM, ITEM, ...]
+```
 
 ### Details
 
+- Commas between items are optional, and a comma after the last item is allowed.
 - The first item's index is 0.
 - `"abc"[1, -1]` gives `"bc"` ([string](string.md)): one item removed from the start, one from the end
   *(inferred)*.
@@ -13,19 +17,27 @@ Nothing decided yet beyond the index.
 ## Examples
 
 ```
-$random.weighted([1 2 3 4])     # 3: the index of the fourth item
+set fruits = [apple banana coconut]
+set fruits = [apple, banana, coconut]      # the same list
+set fruits = [
+    apple,
+    banana,
+    coconut,
+]                                          # the same list
+
+$random.weighted([1 2 3 4])                # 3: the index of the fourth item
 ```
 
 ## Not decided
 
-- How a list is written and read. The drafts: `[pen, eraser, other]` or `[pen eraser other]`, read by index as
-  `${server.vanilla.patterns.1}`, spread with `$..`, appended to with `set … +=`
-  ([drafts](../../drafts/subjects.md#list)).
+- How an item is read, spread and appended. The drafts: by index as `${server.vanilla.patterns.1}`, spread
+  with `$..`, appended to with `set … +=` ([drafts](../../drafts/subjects.md#list)).
 
 ## Change history
 
-- **2026-12-06:** the first index is 0.
-- **Earlier drafts:** lists in wconf and the samples ([drafts](../../drafts/subjects.md#list)).
+- **2026-12-06:** the first index is 0; commas between items optional; a comma after the last item allowed.
+- **Earlier drafts:** lists in wconf and the samples, written `[pen, eraser, other]` or `[pen eraser other]`
+  ([drafts](../../drafts/subjects.md#list)).
 
 ## Design principles
 

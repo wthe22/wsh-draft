@@ -5,15 +5,44 @@ schema.
 
 ## Usage
 
-Nothing decided yet.
+```
+{KEY: VALUE, KEY: VALUE, ...}
+```
+
+### Details
+
+- Commas between items are required. A comma after the last item is allowed.
+- A key is read with `.`: `$name.key` ([expansions](../core/expansions.md)).
+- A `for` over a map gets one key and its value each round, as a pair ([for](../expression/for.md)).
+
+## Examples
+
+```
+set numerals = {I: 1, V: 5, X: 10}
+set numerals = {
+    I: 1,
+    V: 5,
+    X: 10,
+}                                    # the same map
+echo $numerals.V                     # 5
+```
+
+## Notes
+
+- Unlike a list, a map needs its commas: `{I: 1 V: 5}` is an error *(inferred)*.
 
 ## Not decided
 
-- How a map is written and read. The drafts: `{x: 0, y: 0, z: 0}` or `{x:33 y:256 z:9}`, keys strings or
-  integers, nesting, read as `${server.vanilla.patterns.1}` ([drafts](../../drafts/subjects.md#map)). A key
-  is read with `.` ([expansions](../core/expansions.md)).
+- Which keys a map takes (the drafts: strings or integers), and nesting ([drafts](../../drafts/subjects.md#map)).
 
 ## Change history
 
-- **Earlier drafts:** maps in wconf and the samples, with string or integer keys
+- **2026-12-06:** `{KEY: VALUE, …}`, commas between items required, a comma after the last item allowed.
+- **Earlier drafts:** maps in wconf and the samples, written `{x: 0, y: 0, z: 0}` or `{x:33 y:256 z:9}`
   ([drafts](../../drafts/subjects.md#map)).
+
+## Rejected ideas
+
+| Idea | Why not |
+|---|---|
+| Items without commas, as wconf's `{x:33 y:256 z:9}` | Commas are required in a map (the owner) |
