@@ -19,7 +19,7 @@ if condition {
 
 - No parentheses around the condition.
 - `{ }` is always required; it marks where the condition ends.
-- On a line of its own `if` is a command; inside an expression block it gives a value
+- On a line of its own `if` is a command; inside `$[ … ]` it gives a value
   ([commands and expressions](../core/commands-and-expressions.md)).
 
 ## Examples
@@ -31,7 +31,7 @@ if $done {
     echo "Still working"
 }
 
-set label = if $paid { "Paid" } else { "Unpaid" }     # Paid
+set label = $[if $paid { "Paid" } else { "Unpaid" }]     # Paid
 ```
 
 ## Notes

@@ -9,6 +9,7 @@ values.
 $name.key          A key of a variable
 $name.method()     A method's result
 $"…{name}…"        Text with values (string)
+$[ … ]             An expression block (commands and expressions)
 ```
 
 ### Details
@@ -35,7 +36,7 @@ echo $random.int(1, 6)     # 4
 
 - The risk the owner sees in `.` reading a key and `.name()` calling a method, to think about later. One
   seen in chat: `echo $file.txt`, meant as a file name.
-- The drafts' other forms: `${ }`, `$( )`, `$[ ]`, `$..` spreading, `$!( )`, and modifiers after `:`
+- The drafts' other forms: `${ }`, `$( )`, `$..` spreading, `$!( )`, and modifiers after `:`
   ([drafts](../../drafts/subjects.md#expansions)).
 
 ## Change history

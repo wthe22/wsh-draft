@@ -6,6 +6,8 @@ Setting a variable. How a variable is read and copied: [variables](../core/varia
 
 ```
 set NAME = VALUE
+set NAME = $[ … ]     Compute the value
+set [A, B] = PAIR     Set two names from a pair
 set NAME += VALUE     Add to it
 set NAME -= VALUE     Subtract from it
 set NAME *= VALUE     Multiply it
@@ -29,6 +31,7 @@ echo $str                # hello
 set count = 0
 set count += 1           # 1
 set count *= 10          # 10
+set count = $[$count * 2]       # 20
 ```
 
 ## Not decided
@@ -36,16 +39,20 @@ set count *= 10          # 10
 - The owner's `set` page ends with an unfinished line, `set ` alone.
 - `%=` and `^=`: the meaning of `^` is not decided ([operators](../expression/operators.md)).
 - What `+=` does to a list: the drafts append to it.
-- Setting two names from a pair: the owner's prototype writes `set [key, value] = pair`, meant as `$pair`
-  *(inferred)* ([for](../expression/for.md)).
-- The owner's prototype writes a calculation straight after `=` (`set n = $n * 2`) and a block as the value
-  (`set result = { … }`) ([drafts](../../drafts/subjects.md#set)).
+- A block as the value: the owner's prototype writes `set result = { … }`
+  ([drafts](../../drafts/subjects.md#set)).
 - The rest of the drafts' `set`: type options such as `--int` and `--const`, paths into a value
   (`set java.min_memory = 1024`), and `unset`.
 
 ## Change history
 
-- **2026-12-06:** `+=`, `-=`, `*=` and `/=`.
+- **2026-12-06:** `+=`, `-=`, `*=` and `/=`; computing with `$[ … ]`; `set [key, value] = $pair`.
 - **2026-07-05:** the owner's `set` page: `set num = 1`.
 - **Earlier drafts:** `set <options> var op value`, with operators `= += -= *= /= %= ^=`, type options and
   `unset var` ([drafts](../../drafts/subjects.md#set)).
+
+## Rejected ideas
+
+| Idea | Why not |
+|---|---|
+| A calculation straight after `=`, as the owner's prototype `set n = $n * 2` | Better to use `$[ … ]` (the owner) |

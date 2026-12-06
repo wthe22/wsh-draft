@@ -44,6 +44,7 @@ $random.weighted([1 2 3 4])                # 3: the index of the fourth item
 
 ## Design principles
 
+- **Spaces separate items,** so a list can hold arg-like things.
 - **An index counts what is removed:** 0 from the start, and `-1` removes the last item.
 
 ## Rejected ideas

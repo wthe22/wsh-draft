@@ -17,12 +17,13 @@ loop {
 - wsh has no `while`.
 - `skip` goes to the next round, in place of `continue`.
 - `break` leaves the loop. It gives no value.
-- `loop` can collect its body's values into a list, one per round, the same form as [for](for.md).
+- Inside `$[ … ]`, `loop` can collect its body's values into a list, one per round, the same form as
+  [for](for.md).
 
 ## Not decided
 
-- `loop 3 { … }`, running its body 3 times: the owner's prototype `set result = loop 3 { $random.int(1, 6) }`
-  gives a list of 3 numbers ([drafts](../../drafts/subjects.md#loop)).
+- `loop 3 { … }`, running its body 3 times: the owner's prototype collects 3 rolls,
+  `set result = loop 3 { $random.int(1, 6) }`, now written inside `$[ … ]` ([drafts](../../drafts/subjects.md#loop)).
 
 ## Change history
 
