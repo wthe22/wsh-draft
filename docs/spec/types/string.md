@@ -268,6 +268,7 @@ $"{"Name":L;W 12} | {"Age":R;W 3}"
 
 ## Notes
 
+- `"$name"` prints `$name`: in `"…"` a `$` is just a `$`. Only `$"…"` puts in values.
 - No trailing newline is added to a multi-line string.
 - A line indented less than the first line is an error:
 

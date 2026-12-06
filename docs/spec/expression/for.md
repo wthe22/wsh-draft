@@ -45,9 +45,11 @@ set names = for o in $orders {
 
 - What a `for` with no value at the end gives, and whether a last line that is a command, such as `echo`, is
   a value.
-- A `for` as a command's argument: `echo for name in $items { … }` is undefined by what is written now (the
-  owner).
-- Taking a pair apart: the owner's prototype writes `set [key, value] = pair` ([set](../statements/set.md)).
+- How a `for`'s value is given to a command: `echo for name in $items { … }` passes the word `for`
+  *(inferred)*; inside `$( … )` or `$[ … ]` the `for` gives its value
+  ([commands and expressions](../core/commands-and-expressions.md)).
+- Taking a pair apart: the owner's prototype writes `set [key, value] = pair`, meant as `$pair` *(inferred)*
+  ([set](../statements/set.md)).
 - What `<list/iterable>` covers besides lists and maps: a range, a file's lines.
 - Results other than a list: a map, a sum, the first item that fits.
 - What `break` gives: the list so far, or nothing.

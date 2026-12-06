@@ -36,8 +36,8 @@ set count *= 10          # 10
 - The owner's `set` page ends with an unfinished line, `set ` alone.
 - `%=` and `^=`: the meaning of `^` is not decided ([operators](../expression/operators.md)).
 - What `+=` does to a list: the drafts append to it.
-- Setting two names from a pair: the owner's prototype writes `set [key, value] = pair`
-  ([for](../expression/for.md)).
+- Setting two names from a pair: the owner's prototype writes `set [key, value] = pair`, meant as `$pair`
+  *(inferred)* ([for](../expression/for.md)).
 - The owner's prototype writes a calculation straight after `=` (`set n = $n * 2`) and a block as the value
   (`set result = { … }`) ([drafts](../../drafts/subjects.md#set)).
 - The rest of the drafts' `set`: type options such as `--int` and `--const`, paths into a value

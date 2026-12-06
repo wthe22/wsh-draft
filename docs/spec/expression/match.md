@@ -21,7 +21,8 @@ match value {
 ### Details
 
 - No parentheses around the value, as in [if](if.md).
-- `match` gives a value.
+- On a line of its own `match` is a command; inside an expression block it gives a value
+  ([commands and expressions](../core/commands-and-expressions.md)).
 - `_` matches any other value *(inferred)*.
 - An arm is a value, one command or a `{ }` block, and arms are separated by commas *(inferred)*.
 

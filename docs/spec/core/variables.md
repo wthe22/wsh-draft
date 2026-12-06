@@ -11,6 +11,7 @@ $name    The value of the variable name
 
 ### Details
 
+- A variable is always read with `$`, in a condition too: `if !$name.contains("ball") { … }`.
 - Creating a variable and changing one are written the same way. A misspelt name is caught by tools
   ([lsp](../../tooling/lsp.md)).
 - A value is always copied, never shared: after `set him = $you`, changing `$him` leaves `$you` as it was.
@@ -33,7 +34,7 @@ echo $r2.int(1, 6)           # 4: r2 is a copy, so it gives the same numbers
 
 ## Change history
 
-- **2026-12-06:** a value is always copied, never shared.
+- **2026-12-06:** a value is always copied, never shared; a variable is always read with `$`.
 - **2026-12-05:** creating and changing a variable are not told apart; tools catch a misspelt name.
 - **Earlier drafts:** `${name}` in commands, `{name}` in calculations and strings; the Excel sample and the
   string page write `$name` ([drafts](../../drafts/subjects.md#variables)).

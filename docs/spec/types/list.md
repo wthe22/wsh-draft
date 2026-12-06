@@ -9,7 +9,9 @@
 
 ### Details
 
-- Commas between items are optional, and a comma after the last item is allowed.
+- Spaces and commas both separate items; commas are optional, and a comma after the last item is allowed.
+- Nothing in a list is computed outside an expression block: `[1 -2]` is two items, `1` and `-2`
+  ([commands and expressions](../core/commands-and-expressions.md)).
 - The first item's index is 0.
 - `"abc"[1, -1]` gives `"bc"` ([string](string.md)): one item removed from the start, one from the end
   *(inferred)*.
@@ -35,7 +37,8 @@ $random.weighted([1 2 3 4])                # 3: the index of the fourth item
 
 ## Change history
 
-- **2026-12-06:** the first index is 0; commas between items optional; a comma after the last item allowed.
+- **2026-12-06:** the first index is 0; commas between items optional; a comma after the last item allowed;
+  `[1 -2]` is `[1, -2]`.
 - **Earlier drafts:** lists in wconf and the samples, written `[pen, eraser, other]` or `[pen eraser other]`
   ([drafts](../../drafts/subjects.md#list)).
 
