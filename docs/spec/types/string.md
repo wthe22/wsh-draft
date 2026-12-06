@@ -167,6 +167,36 @@ represent a very long line \
 like this!
 ```
 
+Blank lines are kept, at the start, in the middle and at the end, in both kinds:
+
+```
+"""
+
+    1 blank line at the beginning.
+
+
+    2 blank lines in the middle.
+    3 blank lines at the end.
+
+
+
+"""
+```
+
+Gives:
+
+```
+
+1 blank line at the beginning.
+
+
+2 blank lines in the middle.
+3 blank lines at the end.
+
+
+
+```
+
 A backslash on the first line marks the base indentation level, in both kinds:
 
 ```
