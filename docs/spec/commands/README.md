@@ -5,12 +5,13 @@ What a command is, and the builtin commands of the drafts. Statements, which can
 
 ## Spec
 
-**Source:** the owner, 2026-12-05; what a computation is, 2026-12-06.
+**Source:** the owner, 2026-12-05; what a computation is and `--help`, 2026-12-06.
 
 - A computation works out a value without touching anything outside the script: it does not ask the user or
   write to the screen. A calculation and a formula inside another program are computations.
 - A command is not allowed in a computation: `echo`, `clear`, `input`.
 - A command can still return a value: [input](input.md).
+- Every command shows its help when `--help` is given.
 
 ## Notes
 
@@ -26,6 +27,7 @@ What a command is, and the builtin commands of the drafts. Statements, which can
 | Commands (cannot be used in computations) apart from statements (can be) | accepted | 2026-12-05 | The owner's proposal; the owner thinks it necessary |
 | "Cannot be used in computations" means not allowed in computations (a calculation, a formula inside another program), not that a command gives no value | accepted | 2026-12-05 | `input` returns a value and the owner's `match` example uses it; quite a good definition for now (the owner) |
 | The word "pure" in "pure computations" | rejected | 2026-12-06 | To programmers a pure function always gives the same result, which `$random` breaks; "computation" alone, defined once (the owner) |
+| Every command shows its help when `--help` is given | accepted | 2026-12-06 | The owner, when `input -h` was taken from hidden input. Whether `-h` is help too is not decided; the argparse drafts give help `-h` and `--help` |
 
 ### In the earlier drafts
 
