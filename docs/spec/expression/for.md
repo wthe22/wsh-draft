@@ -10,14 +10,14 @@ Nothing decided yet on the form. The drafts write `for <var> in [<list / iter>] 
 
 - A `for` gives the list of its body's values, one per round, the same form as [loop](loop.md).
 - A round's value is its body's last expression ([blocks](../core/blocks.md)).
-- `continue` skips a round: it adds nothing to the list.
+- `skip` skips a round: it adds nothing to the list ([loop](loop.md)).
 
 ## Examples
 
 ```
 # the names of the paid orders, in upper case
 set names = for o in $orders {
-    if $o.paid == 0 { continue }
+    if $o.paid == 0 { skip }
     $o.name.to_uppercase()
 }
 # ["ADA", "LIN"]
@@ -32,7 +32,6 @@ set names = for o in $orders {
 
 - Results other than a list: a map, a sum, the first item that fits.
 - What `break` gives: the list so far, or nothing.
-- `skip` in place of `continue` ([loop](loop.md)).
 
 ## Change history
 
