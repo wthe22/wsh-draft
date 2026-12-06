@@ -4,9 +4,22 @@ Lines, comments, continuing a line, chaining and redirection.
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-06.
+
+- Only `#` starts a comment, for now.
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| `//` as a comment, as in the owner's prototype `sample-draft.sh` | rejected for now | 2026-12-06 | In an unquoted word it would cut a URL: `echo See https://example.com`. The owner finds `//` more convenient and may write it by habit, so it is pointed out when seen |
+
+### Open
+
+- **Redirection:** the owner is working on its syntax; `echo` writes to stderr with a syntax like `1>&2`
+  meanwhile, not final (2026-12-06, [echo](../commands/echo.md#spec)).
 
 ### In the earlier drafts
 

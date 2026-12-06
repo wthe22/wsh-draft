@@ -4,9 +4,25 @@ Declaring the arguments a command or function takes, and parsing them.
 
 ## Spec
 
-Nothing decided yet.
+**Source:** the owner, 2026-12-06.
+
+- Only an unquoted word can be an option. A quoted word is never an option.
+
+## Notes
+
+> **Inferred:** `echo "-n"` writes `-n`.
+
+> **Not decided:** whether a value from a variable can be an option: `echo $x`, with `x` holding `-n`. The
+> agent's recommendation, which the owner answered with this rule: only a word written in the script, so
+> `$x` never is.
 
 ## Discussion
+
+### Verdicts
+
+| Proposal | Verdict | Day | Reason |
+|---|---|---|---|
+| Only an unquoted word can be an option; a quoted word never is | accepted | 2026-12-06 | Rules out many unexpected problems (the owner). In bash quotes do not matter: `echo "-n"` writes nothing, and a variable holding `-n` does the same |
 
 ### In the earlier drafts
 
