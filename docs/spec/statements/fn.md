@@ -2,9 +2,7 @@
 
 Defining and calling a function, and what it gives back.
 
-## Spec
-
-**Source:** the owner's functions page (2026-07-05).
+## Usage
 
 ```
 fn function_name([args] ...) [-> data_type] {
@@ -13,47 +11,45 @@ fn function_name([args] ...) [-> data_type] {
 }
 ```
 
-**Source:** the owner, 2026-12-05.
+### Details
 
-`fn` is a statement: it can be used in computations.
-
-**Source:** the owner, 2026-12-06.
-
+- `[ ]` marks a part that may be left out, and `...` a part that may repeat: a function may have no arguments
+  or several, and `-> data_type` may be left out *(inferred)*.
 - A function is never called without `$`.
 - A method always takes `( )`, even with no arguments: `$random.int(1, 6)`, `"abc".len()`.
 
+## Examples
+
+```
+set n = "abc".len()              # 3
+set roll = $random.int(1, 6)     # 4
+```
+
 ## Notes
 
-> **Interpretation:** `[ ]` marks a part that may be left out, and `...` a part that may repeat: a function
-> may have no arguments or several, and `-> data_type` may be left out.
+- `$x.len` reads the key `len`; `$x.len()` calls the method ([expansions](../core/expansions.md)).
 
-> **Not decided:** how an argument is written, and how two arguments are separated.
+## Not decided
 
-## Discussion
+- How an argument is written, and how two arguments are separated.
+- How a call is written, with its `$`.
+- What `return` gives: the drafts give a status in some places and a value in others
+  ([drafts](../../drafts/subjects.md#fn)).
 
-### Verdicts
+## Change history
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| A function called without `$`: as a command (`double_it_until 1 100`) or as `factorial(5)` | rejected | 2026-12-06 | The owner's feeling that it might cause a lot of problems |
-| A method called without `( )` | rejected | 2026-12-06 | A method is an expression (the owner) |
+- **2026-12-06:** a function is never called without `$`; a method always takes `( )`.
+- **2026-07-05:** the owner's functions page: `fn function_name([args] ...) [-> data_type] { … }`.
+- **Earlier drafts:** `fn name { … }`, arguments read as `${args.1}`; called as `call name …` or by name
+  alone; `return` gives a status or a value ([drafts](../../drafts/subjects.md#fn)).
 
-### In the earlier drafts
+## Design principles
 
-**Defining:** `fn name { … }`, with options after the name (`fn main --local`, not explained); names may
-hold dots, grouping functions (`fn config.default`, `fn doc.help`).
+- **A call can be seen.** A function call has its `$`, a method call its `( )`.
 
-**Arguments:** read as `${args.1}`, `${args.2}`, … in the samples, where the spec page names them in the
-definition, with a return type. `ccratio.sh` starts at `${args.0}`, the others at `${args.1}`, as if `args.0`
-were the function's name. Declaring them with the argument parser: [argparse](../commands/argparse.md).
+## Rejected ideas
 
-**Calling:** `call calc_luminance ${colors.{c}}` in most samples; by name alone in others
-(`double_it_until 1 100` in `blocks.sh`, `reddit-post "Question" anon -M 26 "Am I wrong?"` in
-`argparse-v1.sh`).
-
-**What `return` gives** — the drafts disagree:
-
-- a status: `return 0`; `return 2` and `return 3` for different failures in `mcsm.sh`;
-- a value: `return ${year}`, `return 1` from `factorial`;
-- while `$( … )` captures what a function prints: `set f5 = $(factorial 5)`; `calc_luminance` prints its
-  result, then returns 0.
+| Idea | Why not |
+|---|---|
+| A function called without `$`: as a command (`double_it_until 1 100`) or as `factorial(5)` | The owner's feeling that it might cause a lot of problems |
+| A method called without `( )` | A method is an expression (the owner) |

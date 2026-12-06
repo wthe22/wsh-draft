@@ -1,39 +1,23 @@
 # Commands and expressions
 
-How scripting (statements and commands first) and computation (expressions first) share one language.
+How scripting and computation share one language: where an expression starts, how values are written in
+both.
 
-## Spec
+## Usage
 
-Nothing decided here yet. Decided in their own scopes:
+Nothing decided yet. Decided on their own subjects: `if` and `match` give a value ([if](../expression/if.md),
+[match](../expression/match.md)); a command can return a value ([commands](../commands/README.md)).
 
-- a command is not allowed in computations, though it can return a value
-  ([commands](../commands/README.md));
-- a statement can be used in computations ([statements](../statements/README.md));
-- `if` and `match` give a value ([if](../expression/if.md), [match](../expression/match.md)).
+## Not decided
 
-## Discussion
-
-### The owner's direction
-
-- The owner likes the idea of an expression-first language like Rust; but for scripts, expressions and
-  commands must be well thought out so that both work seamlessly (2026-12-05).
-- Leaning towards a block being an expression whose last expression is its value:
-  [blocks](blocks.md).
+- The whole subject. The owner likes the idea of an expression-first language like Rust; but for scripts,
+  expressions and commands must be well thought out so that both work seamlessly (2026-12-05).
+- A block as an expression whose last expression is its value: the owner leans towards it
+  ([blocks](blocks.md)).
 - The two main jobs read code differently: [product](../../design/product.md#scripting-and-computation).
 
-### In the earlier drafts
+## Change history
 
-**Formulas alone** ([Excel sample](../../../samples/excel.md)): a formula for a computed column starts with
-`=`, and `$self` is the current row (inferred; `sum($self.subtotal)` reads it as a whole column instead):
-
-```
-= $self.price * $self.qty
-= sum($self.subtotal)
-= if ($self.paid - $self.total > 0) { "Overpaid" } else { "Underpaid" }
-```
-
-`if … else` gives a value. Functions: `sum`, `average`, `min`, `max` of a list; `sin`, `cos`, `tan`, `sqrt`,
-`log(b, x)`, `pow(b, x)`, `nroot(x, n)`.
-
-**In scripts**, a calculation is written `$[ … ]` and a command's result `$( … )`
-([expansions](expansions.md)).
+- **Earlier drafts:** formulas alone in the Excel sample, starting with `=`, `if … else` giving a value; in
+  scripts, a calculation is `$[ … ]` and a command's result `$( … )`
+  ([drafts](../../drafts/subjects.md#commands-and-expressions)).

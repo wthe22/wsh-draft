@@ -1,33 +1,38 @@
 # List
 
-## Spec
+## Usage
 
-**Source:** the owner, 2026-12-06.
+Nothing decided yet beyond the index.
 
-The first item's index is 0.
+### Details
 
-## Notes
+- The first item's index is 0.
+- `"abc"[1, -1]` gives `"bc"` ([string](string.md)): one item removed from the start, one from the end
+  *(inferred)*.
 
-> **Inferred:** the [string](string.md#string-operations) page's `"abc"[1, -1] -> "bc"` fits: one item
-> removed from the start, one from the end. So does `wsh-spec.sh`'s `${var:~1,-1}`, "exclude 1st and last".
+## Examples
 
-## Discussion
+```
+$random.weighted([1 2 3 4])     # 3: the index of the fourth item
+```
 
-### Verdicts
+## Not decided
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| The first index is 1, for now | replaced | 2026-12-06 | Replaced by 0 the same day |
-| The first index is 0 | accepted | 2026-12-06 | It fits the mental model of how many items to remove from the beginning or the end, as `-1` removes the last item (the owner) |
+- How a list is written and read. The drafts: `[pen, eraser, other]` or `[pen eraser other]`, read by index as
+  `${server.vanilla.patterns.1}`, spread with `$..`, appended to with `set … +=`
+  ([drafts](../../drafts/subjects.md#list)).
 
-### In the earlier drafts
+## Change history
 
-From wconf and the samples:
+- **2026-12-06:** the first index is 0.
+- **Earlier drafts:** lists in wconf and the samples ([drafts](../../drafts/subjects.md#list)).
 
-- **Written** `[pen, eraser, other]` or `[pen eraser other]`: items split by spaces, or by a comma with spaces
-  around it; a comma inside an item is escaped. A list may span lines and end with a comma.
-- **An item** is read by its index, `${server.vanilla.patterns.1}`, and the length as `${var:len}`
-  ([expansions](../core/expansions.md)).
-- **Spread** into several arguments with `$..` ([for](../expression/for.md)).
-- **Appended to** with `set … +=` ([set](../statements/set.md)).
-- **The v2 code:** a `List` of values ([engine](../../drafts/engine.md#data-types-v2)).
+## Design principles
+
+- **An index counts what is removed:** 0 from the start, and `-1` removes the last item.
+
+## Rejected ideas
+
+| Idea | Why not |
+|---|---|
+| The first index is 1 (decided for a few hours, 2026-12-06) | 0 fits the mental model of how many items to remove from the beginning or the end, as `-1` removes the last item (the owner) |

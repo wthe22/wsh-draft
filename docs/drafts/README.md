@@ -3,8 +3,8 @@
 What the owner designed before this repository, read from the drafts and written down so that no proposal
 starts without it.
 
-**What the drafts hold on each subject of the language** (lines, variables, commands, types, …) is in that
-subject's [spec file](../spec/README.md), under Discussion. This folder keeps what belongs to no subject.
+**What the drafts hold on each subject of the language** (lines, variables, commands, types, …) is in
+[subjects.md](subjects.md); the rest of this folder keeps what belongs to no subject.
 
 **State:** written by the agent from the drafts; waiting for the owner to check. Where the agent concluded
 something instead of reading it, the text says *inferred*.
@@ -13,6 +13,7 @@ something instead of reading it, the text says *inferred*.
 
 | Page | Covers |
 |---|---|
+| [subjects.md](subjects.md) | Each subject of the language: what the drafts and the owner's prototypes hold on it |
 | [engine.md](engine.md) | The code as built: lexer, parser, engine, data types, and where the AI-written parts leave the design |
 | [formats.md](formats.md) | wconf (configuration) and wdocs (documents): their goals and syntax |
 

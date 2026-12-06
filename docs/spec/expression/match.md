@@ -1,13 +1,9 @@
-# Match
+# match
 
 `match` with value patterns and `_`.
 
-## Spec
+## Usage
 
-**Source:** the owner's `match` page (2026-07-05), without the parentheses, as the owner decided on
-2026-12-05; the example replaced at the owner's request, 2026-12-06.
-
-Syntax:
 ```
 match value {
     pattern1 => {
@@ -22,57 +18,37 @@ match value {
 }
 ```
 
-Example:
+### Details
+
+- No parentheses around the value, as in [if](if.md).
+- `match` gives a value.
+- `_` matches any other value *(inferred)*.
+- An arm is a value, one command or a `{ }` block, and arms are separated by commas *(inferred)*.
+
+## Examples
+
 ```
 match $n {
     0 => "none",
     1 => "one",
     _ => "many",
 }
+# "one" when $n is 1
 ```
 
-**Source:** the owner, 2026-12-05.
+## Change history
 
-- No parentheses around the value, as in [if](if.md).
-- `match` gives a value, so it can be used in computations.
+- **2026-12-05:** no parentheses around the value; `match` gives a value.
+- **2026-07-05:** the owner's `match` page: `match (value) { pattern => { … }, _ => { … } }`.
+- **Earlier drafts:** `case ${x} { 0 => return }` and `case <value> { <value>: <command> }`
+  ([drafts](../../drafts/subjects.md#match)).
 
-## Notes
+## Design principles
 
-> **Inferred:** from the owner's examples, an arm is a value, one command or a `{ }` block, and arms are
-> separated by commas. The earlier example (below) also takes a command's result directly.
+- **The same form as `if`:** the `{` marks where the value ends.
 
-## Discussion
+## Rejected ideas
 
-### Verdicts
-
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| `match value { … }`: no parentheses, as `if` | accepted | 2026-12-05 | The same form as `if`, whose `{` marks where the condition ends (the proposal); the owner said yes |
-| `match (value) { … }` (the owner's `match` page, 2026-07) | rejected | 2026-12-05 | Parentheses dropped, as in `if` (the owner) |
-
-The verdict that `if` and `match` give a value: [if](if.md#verdicts).
-
-### The owner's earlier example
-
-The example of the owner's `match` page, replaced on 2026-12-06: it used `input -m`, rejected since
-([input](../commands/input.md#verdicts)), and a spec example keeps to syntax that is unlikely to change (the
-owner).
-
-```
-match $(input -m "1 + 1 = ?") {
-    2 => echo Correct,
-    11 => {
-        echo ...
-    },
-    _ => {
-        echo Wrong
-        continue
-    },
-}
-```
-
-### In the earlier drafts
-
-- `case ${x} { 0 => return }`, one arm a line (`mcsm.sh`);
-- `case <value> { <value>: <command> }` (`wsh-spec.sh`);
-- the parsed result of [argparse](../commands/argparse.md) is matched with `match`.
+| Idea | Why not |
+|---|---|
+| `match (value) { … }` (the owner's `match` page, 2026-07) | Parentheses dropped, as in `if` (the owner) |

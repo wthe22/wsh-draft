@@ -2,8 +2,8 @@
 
 The owner's samples, unchanged: the scripts from `wsh3/samples/` (outside this repository, under
 `D:\workspace\software\`), and the Excel functions page from the owner's spec pages. They are written in the
-syntax of the earlier drafts, not of the spec; what they show is written up in the Discussion of each
-subject's [spec](../docs/spec/README.md) file.
+syntax of the earlier drafts, not of the spec; what they show is written up by subject in
+[drafts by subject](../docs/drafts/subjects.md).
 
 | File | Date | Holds |
 |---|---|---|

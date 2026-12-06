@@ -1,32 +1,28 @@
 # String
 
-The string literals, escape sequences, multi-line dedent, methods, operations and interpolation.
+The string literals, escape sequences, multi-line dedent, methods, operations and interpolation. From the
+owner's string page (2026-07-05).
 
-## Spec
+## Usage
 
-**Source:** the owner's string page (2026-07-05).
+````
+Hello World         Unquoted string: no escaping
+"Hello World"       Double quoted string: supports escape sequences
+`Hello World`       Backquoted string: what you see is what you get
 
-### Overview
+"""                 Triple doublequote string: multi-line, escape sequences, dedent
+  text
+"""
 
-Single line strings:
-- Double quote strings `(")` (supports escape sequences)
-- Backquote strings ```(`)``` (used like literal strings)
+```                 Triple backquote string: multi-line, literal, dedent
+  text
+```
 
-Multi-line strings:
-- Triple doublequote strings `(""")` (supports escape sequences, dedent)
-- Triple backquote strings ````(```)```` (literal string, dedent)
+$"Hello, {name}"    String interpolation
+````
 
-Double quoted strings:
-Standard double quoted strings (supports escape sequences)
+Escape sequences, in `"…"` and `"""…"""` only:
 
-Backquoted strings:
-Almost like literal string.
-What you see is what you get.
-But if you absolutely must use backquotes,
-there is a way... (just double it)
-
-
-Backslash escape sequences:
 ```
 \b         - backspace       (U+0008)
 \t         - tab             (U+0009)
@@ -41,245 +37,24 @@ Backslash escape sequences:
 \UHHHHHHHH - unicode         (U+HHHHHHHH)
 ```
 
-### Examples
+Methods:
 
-#### Single Line Strings
-There are three types of strings:
-- Unquoted strings
-- Double quoted strings
-- Backquoted strings
-
-##### Basic Usage
-Code:
-```
-Hello World
-"Hello World"
-`Hello World`
-```
-Output:
-```
-Hello World
-```
-
-##### Escaping Special Characters
-Using double quotes at a double quoted string:
-```
-"\"How to write double quotes?\", he asked."
-```
-
-Output:
-```
-"How to write double quotes?", he asked.
-```
-
-
-Using backquotes at a backquoted string:
-```
-`error: ``return`` is a reserved keyword`
-```
-
-Output:
-```
-error: `return` is a reserved keyword
-```
-
-Unquoted strings do not support escaping special characters.
-
-##### Escape Sequences
-Backquote strings does not support escape sequences.
-
-Code:
-```
-"Only Double Quoted Strings Supports\nEscape Sequences \U0001F44B"
-```
-
-Output:
-```
-Only Double Quoted Strings Supports
-Escape Sequences 👋
-```
-
-
-#### Multi-Line Strings
-##### Basic Usage
-Just type your text and add indentation to it. No trailing new line is added.
-The first non-empty line marks the base indentation level.
-The rest will be dedented based on it.
-
-Code:
-````
-# Position of opening quote doesn't matter.
-    """
-  fn main() {
-      println!("Hello, world!");
-  }
-"""
-# Less indent the closing triple quote,
-# otherwise it isn't considered a closing quote. 
-
-# Equivalent to above, but with triple backquotes
-    ```
-  fn main() {
-      println!("Hello, world!");
-  }
-```
-````
-
-Output:
-```
-fn main() {
-    println!("Hello, world!");
-}
-```
-The string is `shift+tab`-ed until the first line is unindented.
-
-##### Escape Sequences
-Escape sequences can be used in triple double quotes too.
-Also, escape sequences won't work in triple backquotes.
-
-Code:
-```
-"""
-  Hello escape sequences \U0001F44B
-  
-  Use backslash to \
-  represent a very long line \
-  like this!
-"""
-```
-
-Output:
-```
-Hello escape sequences 👋
-
-Use backslash to represent a very long line like this!
-```
-
-If attempted at a triple backquoted string, output:
-```
-Hello escape sequences \U0001F44B
-
-Use backslash to \
-represent a very long line \
-like this!
-```
-
-##### Leading/Trailing/Blank Lines
-Both triple double quotes and triple backquotes allow leading/trailing blank lines.
-
-Code:
-```
-"""
-
-    1 blank line at the beginning.
-
-
-    2 blank lines in the middle.
-    3 blank lines at the end.
-
-
-
-"""
-```
-
-Output:
-```
-
-1 blank line at the beginning.
-
-
-2 blank lines in the middle.
-3 blank lines at the end.
-
-
-
-```
-
-##### Indentation Level
-Both allow use of a single backslash at the first line to mark the base indentation level.
-This is the only special rule for triple backquoted strings, otherwise it will be impossible
-to freely mark the base indentation level in a triple backquoted string.
-
-Code:
-````
-# With triple double quotes
-"""
-  \
-    ####
-  ##   ##
-      ##
-     ##
-    ##
-    ##
-
-    ##
-"""
-
-# With triple backquotes
-```
-  \
-    ####
-  ##   ##
-      ##
-     ##
-    ##
-    ##
-
-    ##
-```
-````
-
-Output:
-```
-  ####
-##   ##
-    ##
-   ##
-  ##
-  ##
-
-  ##
-```
-
-Any subsequent lines must be indented at or more than the base level.
-Less than this level is considered an error.
-
-Invalid Code:
-```
-    """
-  fn main() {
-      println!("Hello, world!");
-}
-"""
-# Error: indentation of the following row is less than the first row
-```
-
-### String Methods
 ```
 # Length of the string
 .len() -> int
-"abc".len() -> 3
 
 # Case conversion
 .to_uppercase() -> str
 .to_lowercase() -> str
-"aBc".to_uppercase() -> "ABC"
-"aBc".to_lowercase() -> "abc"
 
 # Trim string (repeatedly remove)
 .trim(chars: list|str = ' ') -> str
 .trim_start(chars: list|str = ' ') -> str
 .trim_end(chars: list|str = ' ') -> str
-"----Hello----".trim() -> "Hello"
-"----Hello----".trim_start() -> "Hello----"
-"----Hello----".trim_end() -> "----Hello"
-
 
 # Strip string (remove once)
 .remove_prefix(str) -> str
 .remove_suffix(str) -> str
-"report-alex.xlsx".remove_prefix("report-") -> "alex.xlsx"
-"report-alex.xlsx".remove_suffix(".xlsx") -> "report-alex"
 
 # Replaces all occurrences of a string with another string
 .replace(str, str) -> str
@@ -290,9 +65,6 @@ Invalid Code:
 .split(chars: list|str = ' ') -> list[str]
 .split_first(chars: list|str = ' ') -> list[str]
 .split_last(chars: list|str = ' ') -> list[str]
-"2026-06-27".split("-") -> ["2026", "06", "27"]
-"2026-06-27".split_first("-") -> ["2026", "06-27"]
-"2026-06-27".split_last("-") -> ["2026-06", "27"]
 
 # Check string (true/false)
 .contains(str) -> bool
@@ -305,64 +77,198 @@ Invalid Code:
 .find_last(str) -> int
 ```
 
-### String Operations
+Operations: `+` joins, `*` repeats, `[ ]` takes characters by index.
+
+### Details
+
+- Unquoted strings do not support escaping special characters.
+- Backquoted strings do not support escape sequences. To write a backquote in one, double it.
+- Multi-line strings:
+  - Just type the text and indent it. No trailing newline is added.
+  - The first non-empty line marks the base indentation level; the rest are dedented by it: the string is
+    `shift+tab`-ed until the first line is unindented. The position of the opening quotes doesn't matter.
+  - The closing quotes are indented less than the text, otherwise they are not a closing quote.
+  - Blank lines at the start, in the middle and at the end are kept.
+  - A single backslash on the first line marks the base indentation level. It is the only special rule of
+    triple backquoted strings.
+  - A line indented less than the base level is an error.
+  - In `"""…"""`, escape sequences work, and a backslash at the end of a line joins the next line to it. In
+    triple backquotes neither works.
+- In `$"…"`, `{name}` puts in a value, and `{{` writes a `{` *(inferred)*. A value takes a format after `:`:
+  `{"Name":L;W 12}`.
+
+## Examples
+
+Single-line strings:
+
 ```
-"A" + "B" -> "AB"
-"A" * 3 -> "AAA"
+Hello World                                         # Hello World
+"Hello World"                                       # Hello World
+`Hello World`                                       # Hello World
 
-"abc"[0] -> "a"
-"abc"[-1] -> "c"
-
-"abc"[1, -1] -> "bc"
-"abc"[1, -1] -> "bc"
-
+"\"How to write double quotes?\", he asked."        # "How to write double quotes?", he asked.
+`error: ``return`` is a reserved keyword`           # error: `return` is a reserved keyword
+"Escape Sequences \U0001F44B"                       # Escape Sequences 👋
 ```
 
-### String Interpolation
+Multi-line strings, dedented by the first line:
+
+````
+# Position of opening quote doesn't matter.
+    """
+  fn main() {
+      println!("Hello, world!");
+  }
+"""
+
+# Equivalent to above, but with triple backquotes
+    ```
+  fn main() {
+      println!("Hello, world!");
+  }
 ```
-$"Hello, {name}"
+````
+
+Both give:
+
+```
+fn main() {
+    println!("Hello, world!");
+}
+```
+
+Escape sequences and joined lines, in triple double quotes:
+
+```
+"""
+  Hello escape sequences \U0001F44B
+  
+  Use backslash to \
+  represent a very long line \
+  like this!
+"""
+```
+
+Gives:
+
+```
+Hello escape sequences 👋
+
+Use backslash to represent a very long line like this!
+```
+
+In triple backquotes, the same text stays as written:
+
+```
+Hello escape sequences \U0001F44B
+
+Use backslash to \
+represent a very long line \
+like this!
+```
+
+A backslash on the first line marks the base indentation level, in both kinds:
+
+```
+"""
+  \
+    ####
+  ##   ##
+      ##
+     ##
+    ##
+    ##
+
+    ##
+"""
+```
+
+Gives:
+
+```
+  ####
+##   ##
+    ##
+   ##
+  ##
+  ##
+
+  ##
+```
+
+Methods:
+
+```
+"abc".len()                                    # 3
+"aBc".to_uppercase()                           # "ABC"
+"aBc".to_lowercase()                           # "abc"
+"----Hello----".trim()                         # "Hello"
+"----Hello----".trim_start()                   # "Hello----"
+"----Hello----".trim_end()                     # "----Hello"
+"report-alex.xlsx".remove_prefix("report-")    # "alex.xlsx"
+"report-alex.xlsx".remove_suffix(".xlsx")      # "report-alex"
+"2026-06-27".split("-")                        # ["2026", "06", "27"]
+"2026-06-27".split_first("-")                  # ["2026", "06-27"]
+"2026-06-27".split_last("-")                   # ["2026-06", "27"]
+```
+
+Operations:
+
+```
+"A" + "B"          # "AB"
+"A" * 3            # "AAA"
+"abc"[0]           # "a"
+"abc"[-1]          # "c"
+"abc"[1, -1]       # "bc"
+```
+
+Interpolation:
+
+```
+$"Hello, {name}"                         # Hello, Ada
 
 $"""
 Hello, {name}
 Hello, {{name}}
-"""
+"""                                      # Hello, Ada
+                                         # Hello, {name}   (inferred)
 
 $"{"Name":L;W 12} | {"Age":R;W 3}"
 ```
 
 ## Notes
 
-> **Not decided:** the trim examples call `.trim()`, `.trim_start()` and `.trim_end()` with no argument,
-> so with the default `' '`, and remove `-`. The default and the examples disagree.
+- No trailing newline is added to a multi-line string.
+- A line indented less than the first line is an error:
 
-> **Not decided:** the owner's page writes `"abc"[1, -1] -> "bc"` twice, as in String Operations.
+  ```
+      """
+    fn main() {
+        println!("Hello, world!");
+  }
+  """
+  # Error: indentation of the following row is less than the first row
+  ```
 
-## Discussion
+- A method always takes `( )`: `"abc".len()` ([fn](../statements/fn.md)).
 
-### In the earlier drafts
+## Not decided
 
-**Which kinds of string:** the owner's note in `src_v2/dtypes/string.rs` lists unquoted, single-quoted,
-double-quoted and backquoted strings, and multi-line ones.
+- The trim examples call `.trim()`, `.trim_start()` and `.trim_end()` with no argument, so with the default
+  `' '`, and remove `-`: the default and the examples disagree.
+- The owner's page writes `"abc"[1, -1] -> "bc"` twice, as if one were meant otherwise.
+- What the format after `:` holds: `L` and `R` seem to align, `W 12` to set the width *(inferred)*.
+- Single-quoted strings: the owner's lexer reads `'…'` as written; the string page has none
+  ([drafts](../../drafts/subjects.md#string)).
 
-**The drafts disagree:**
+## Change history
 
-- **Single quotes:** the owner's lexer reads `'…'` as text exactly as written; `str.ini` names single quotes
-  beside double quotes; the note in `string.rs` lists single-quoted strings. The string page has none:
-  unquoted, double-quoted and backquoted only.
-- **Multi-line strings:** the string page (2026-07): the first non-empty line sets the indentation; blank
-  lines at the start and end are kept. `wsh spec.md` (2026-06): the indentation of the opening quotes sets
-  it; the newline after the opening quotes and the one at the end are trimmed.
-- **Slices:** `"abc"[1, -1]` (the string page, written twice, as if one were meant otherwise); `s[1..-1]`
-  (`wsh spec.md`); `${var:~1,-1}` (`wsh-spec.sh`, [expansions](../core/expansions.md)).
-- **`.find`** gives every index (the string page) or one (`wsh spec.md`).
+- **2026-07-05:** the owner's string page: the literals, escape sequences, multi-line dedent, methods,
+  operations and interpolation.
+- **Earlier drafts:** single-quoted strings; multi-line indentation set by the opening quotes (`wsh spec.md`);
+  slices as `s[1..-1]`; formats such as `{contrast_ratio:.3f}` ([drafts](../../drafts/subjects.md#string)).
 
-**In `dtypes.ini`**, a value that is no other type is a string.
+## Design principles
 
-**Whitespace** is Unicode's `White_Space` property (`wsh spec.md`).
-
-**The owner's lexer:** `"…"` with `\` escapes, and `'…'` read as text exactly as written. Inside `$"…"`:
-text parts and `{…}` variables; `{{` is a literal `{`.
-
-**Interpolation:** `$"…{var}…"` holds variables; calculations and commands are not allowed (`wsh-spec.sh`;
-`blocks.sh`: "Command substitution in fstring is unsupported"). A value takes a format after `:`:
-`{contrast_ratio:.3f}` (`ccratio.sh`).
+- **Backquotes: what you see is what you get.** Their one special rule is the backslash on the first line of
+  a multi-line string.

@@ -12,10 +12,9 @@ The owner's: `wtok/src/tokenizer.rs`, copied with small renames into `src_v1/uti
   names the character offset.
 - **A token is a type and its text**, with no position. Types: `Comment`, `Whitespace`, `Newline`, `Number`,
   `String`, `Substitution`, `FStringStart`, `FStringPart`, `FStringEnd`, `OpenOp`, `CloseOp`, `Op`.
-- **How it reads each kind of token** is in that scope's spec file, under Discussion:
-  [words](../spec/core/words.md), [numbers](../spec/types/int.md),
-  [expansions](../spec/core/expansions.md), [strings](../spec/types/string.md),
-  [newlines](../spec/core/lines.md).
+- **How it reads each kind of token** is in [subjects.md](subjects.md), under its subject:
+  [words](subjects.md#words), [numbers](subjects.md#integers), [expansions](subjects.md#expansions),
+  [strings](subjects.md#string), [newlines](subjects.md#lines).
 
 ## Parser
 
@@ -36,7 +35,7 @@ line typed.
 - **Per line:** split it into values and expand variables in the same pass; the first value names the
   command.
 - **A builtin** gets the values; its table holds a function, usage and description for each
-  ([commands](../spec/commands/README.md#in-the-earlier-drafts)).
+  ([commands](subjects.md#commands)).
 - **Anything else runs as a program** with the values as text, sharing wsh's input and output; its exit
   status is returned.
 - **Variables** live in one flat map; `cd` keeps `PWD`.

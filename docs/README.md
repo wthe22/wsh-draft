@@ -7,24 +7,25 @@ scratchpad for trying code: [`../samples/`](../samples/README.md).
 | Folder | Contains | Written by |
 |---|---|---|
 | [`design/`](design/README.md) | What wsh is for (the product), how a design step is proposed and decided, and the verdicts on the product and the repository | the agent; the owner decides |
-| [`spec/`](spec/README.md) | The language, one file per subject: what the owner decided, its parsing rules, notes, and the discussion | the agent; the decided parts only from the owner's decisions |
+| [`spec/`](spec/README.md) | The language, one file per subject, as a guide: usage, examples, notes, what is not decided, change history, design principles, rejected ideas | the agent, only from the owner's decisions |
 | [`tooling/`](tooling/README.md) | The tools around the language, one file per tool: the LSP, and later the formatter, error messages, the prompt, built-in help | the agent; the decided parts only from the owner's decisions |
 | [`prototype/`](prototype/README.md) | The prototype's parts in order, each part's proposal, its open choices and its review state | the agent; the owner reviews |
 | [`development/`](development/README.md) | How the code is set up, built and checked, and the rules every line of code follows | both |
 | [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md) | — |
 | [`drafts/`](drafts/README.md) | What the earlier drafts hold outside any subject: their sources, who wrote which code, the code as built, wconf and wdocs | the agent, from the owner's drafts; the owner checks |
 
-Where is a statement written? What wsh is for: `design/product.md`. Anything about one subject of the
-language (what the owner decided, its parsing rules, a proposal, an open choice, what the earlier drafts
-had): that subject's file in `spec/`. A tool around the language (the LSP, the formatter): its file in
+Where is a statement written? What wsh is for: `design/product.md`. Anything the owner decided about one
+subject of the language, what is still open on it and what was turned down: that subject's file in `spec/`;
+what the earlier drafts had on it: `drafts/subjects.md`. A proposal: in chat. A tool around the language (the LSP, the formatter): its file in
 `tooling/`. How the interpreter is built, or a choice about it: `prototype/`, in its
-part. How the code is set up or checked: `development/`. The earlier drafts outside any subject: `drafts/`.
+part. How the code is set up or checked: `development/`. The earlier drafts: `drafts/`.
 
 ## Writing rules
 
 - **Say "the owner".** Never refer to the owner as he, she, they or it.
 - **No history.** A doc states how things are or should be, never "was / now / fixed in / renamed from". Git
-  keeps the past; the earlier drafts are described in each spec file's Discussion and in `drafts/`.
+  keeps the past; the earlier drafts are described in `drafts/`. A spec file's Change history is the one
+  place for what changed.
 - **Plain.** As simple and plain as it can be without losing core information or becoming ambiguous; no
   explanation that is not needed. A long file is fine when it is plain.
 - **Decisions first.** A doc that holds decisions states them first and plainly, so they read alone; reasons

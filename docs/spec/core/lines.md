@@ -2,33 +2,41 @@
 
 Lines, comments, continuing a line, chaining and redirection.
 
-## Spec
+## Usage
 
-**Source:** the owner, 2026-12-06.
+```
+# a comment, to the end of the line
+```
+
+### Details
 
 - Only `#` starts a comment, for now.
 
-## Discussion
+## Examples
 
-### Verdicts
+```
+# Back up the world folder
+echo See https://example.com     # See https://example.com
+```
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| `//` as a comment, as in the owner's prototype `sample-draft.sh` | rejected for now | 2026-12-06 | In an unquoted word it would cut a URL: `echo See https://example.com`. The owner finds `//` more convenient and may write it by habit, so it is pointed out when seen |
+## Notes
 
-### Open
+- `//` does not start a comment: `echo See https://example.com` prints the address whole.
 
-- **Redirection:** the owner is working on its syntax; `echo` writes to stderr with a syntax like `1>&2`
-  meanwhile, not final (2026-12-06, [echo](../commands/echo.md#spec)).
+## Not decided
 
-### In the earlier drafts
+- Redirection: the owner is working on its syntax. Meanwhile `echo` writes to stderr with `1>&2 echo …`, not
+  final.
+- Continuing a line, chaining, and what a line is: the drafts' forms ([drafts](../../drafts/subjects.md#lines)).
 
-- **A line is a command:** its first word names a builtin, a function or a program; the rest are its
-  arguments, separated by spaces. `echo What do you want to do?` needs no quotes.
-- **`#` starts a comment** to the end of the line.
-- **`\` at the end of a line** continues it (`mcsm.sh`); inside `$( … )` a command may also span lines.
-- **Chaining** as in shells: `echo Invalid year && continue`, `set x = $( … ) || return 2`.
-- **Redirection** is written in front: `1>&2 echo Server not found`.
-- **Newlines** are LF or CRLF (the owner's lexer).
-- **The v1 engine**, the only code that runs, skips blank lines and lines starting with `#`, and runs one line
-  at a time: [engine](../../drafts/engine.md#engine-v1).
+## Change history
+
+- **2026-12-06:** only `#` starts a comment, for now.
+- **Earlier drafts:** a line is a command; `#` comments; `\` continues a line; `&&` and `||` chain;
+  redirection in front (`1>&2 echo …`); newlines LF or CRLF ([drafts](../../drafts/subjects.md#lines)).
+
+## Rejected ideas
+
+| Idea | Why not |
+|---|---|
+| `//` as a comment, as in the owner's prototype `sample-draft.sh` | For now. In an unquoted word it would cut an address: `echo See https://example.com` |

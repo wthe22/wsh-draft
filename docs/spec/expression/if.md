@@ -1,12 +1,9 @@
-# If
+# if
 
 `if`, `else if`, `else`, and how a condition is written. Operators in a condition:
 [operators](operators.md).
 
-## Spec
-
-**Source:** the owner's `if` page (2026-07-05), without the parentheses, as the owner decided on
-2026-12-05.
+## Usage
 
 ```
 if condition {
@@ -18,33 +15,44 @@ if condition {
 }
 ```
 
-**Source:** the owner, 2026-12-05.
+### Details
 
 - No parentheses around the condition.
 - `{ }` is always required; it marks where the condition ends.
-- `if` gives a value, so it can be used in computations.
+- `if` gives a value.
 
-## Discussion
+## Examples
 
-### Verdicts
+```
+if $done {
+    echo "All done"
+} else {
+    echo "Still working"
+}
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| `if` and `match` give a value | accepted | 2026-12-05 | So they can be used in computations (the owner) |
-| `if` and `match` as control flow only, in a `control/` folder | rejected | 2026-12-05 | The owner wants them to give a value |
-| `if condition { … }`: no parentheses, `{ }` always required, as in Rust | accepted | 2026-12-05 | A reliable marker of where the condition ends; a very good option (the owner) |
-| `if (condition) { … }`, parentheses around the condition (the owner's `if` page, 2026-07) | rejected | 2026-12-05 | Explicit and adds safety, but feels like a chore; `{ }` already marks the end (the owner) |
-| A one-line `if` without `{ }`, as in the samples | rejected | 2026-12-05 | `{ }` is always required. Without it, a second line can look guarded and always run: Apple's "goto fail" bug |
+set label = if $paid { "Paid" } else { "Unpaid" }     # Paid
+```
 
-### In the earlier drafts
+## Notes
 
-The [Excel sample](../../../samples/excel.md) uses `if` as a value:
-`= if ($self.paid - $self.total > 0) { "Overpaid" } else { "Underpaid" }`.
+- `{ }` is required even for a single command: `if $done echo Done` is an error *(inferred)*.
 
-Older forms, one line, the command on the same line as the condition, no `{ }`:
+## Change history
 
-- `if ${year} == "" echo Invalid year && continue` (`calendar.sh`), no parentheses;
-- `if (${user_input} == "") return 0` (`mcsm.sh`), with parentheses.
+- **2026-12-05:** no parentheses; `{ }` always required; `if` gives a value.
+- **2026-07-05:** the owner's `if` page: `if (condition) { … } else if (condition) { … } else { … }`.
+- **Earlier drafts:** one-line forms with no `{ }`, such as `if ${year} == "" echo Invalid year && continue`;
+  the Excel sample uses `if` as a value ([drafts](../../drafts/subjects.md#if)).
 
-**Probably slips** in `mcsm.sh`: full-width parentheses `（ ）` in two conditions, and a comparison with
-`${select_world}` where `${selected_world}` seems meant.
+## Design principles
+
+- **`{ }` marks where the condition ends**, so no parentheses are needed, and no line looks guarded when it
+  is not.
+
+## Rejected ideas
+
+| Idea | Why not |
+|---|---|
+| `if` and `match` as control flow only, in a `control/` folder | The owner wants them to give a value |
+| `if (condition) { … }` (the owner's `if` page, 2026-07) | Explicit and adds safety, but feels like a chore; `{ }` already marks the end (the owner) |
+| A one-line `if` without `{ }`, as in the samples | Without `{ }`, a second line can look guarded and always run: Apple's "goto fail" bug |

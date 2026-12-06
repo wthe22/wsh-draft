@@ -2,16 +2,15 @@
 
 `true` and `false`, and what counts as false.
 
-## Spec
+## Usage
 
 Nothing decided yet.
 
-## Discussion
+## Not decided
 
-### In the earlier drafts
+- What counts as false. The v2 code (AI-written): `false`, `0`, `0.0`, `""`, an empty list and an empty map.
 
-**Written** (`dtypes.ini`, `testing.ini`): `true`, `false`. `wsh-spec.sh` also lists `true` and `false` as
-commands ([commands](../commands/README.md#in-the-earlier-drafts)).
+## Change history
 
-**What counts as false** in the v2 code (AI-written, inferred): `false`, `0`, `0.0`, `""`, an empty list and
-an empty map.
+- **Earlier drafts:** `true` and `false`, also listed as commands in `wsh-spec.sh`
+  ([drafts](../../drafts/subjects.md#bool)).

@@ -1,7 +1,8 @@
 # Decisions
 
 Every proposal on the product and the repository the owner has accepted or rejected, with what was weighed
-at the time. A verdict on the language is in the Discussion of its subject's [spec](../spec/README.md) file.
+at the time. A verdict on the language is in its subject's [spec](../spec/README.md) file, under Change
+history and Rejected ideas.
 A rejected proposal is not proposed again unless the owner reopens it. Read this before proposing anything.
 
 Every verdict has its reason, so a later reader knows what was considered. A reason is the owner's own where
@@ -18,12 +19,15 @@ accepted lives in its step's file; this log keeps the verdicts and their reasons
 | The owner's sample scripts copied into `samples/` | accepted | 2026-12-05 | The owner wants them in this repository |
 | The Excel functions page as a sample, not spec | accepted | 2026-12-05 | It does not belong in the spec (the owner) |
 | One spec file per subject, holding what the owner decided, its parsing rules, notes and the discussion; folders `core/`, `commands/`, `statements/`, `expression/`, `types/` | accepted | 2026-12-05 | Everything about one subject in one place (the owner) |
-| `if` and `match` in a `control/` folder | rejected | 2026-12-05 | They give a value ([if](../spec/expression/if.md#verdicts)) |
-| `fn` in a cross-cutting `core/` file | rejected | 2026-12-05 | The owner places it with the commands for now, then among the statements with `set`, as they can be used in computations; a prototype, adjusted along the way (the owner) |
+| `if` and `match` in a `control/` folder | rejected | 2026-12-05 | They give a value ([if](../spec/expression/if.md)) |
+| `fn` in a cross-cutting `core/` file | rejected | 2026-12-05 | The owner places it with the commands for now, then among the statements with `set`; a prototype, adjusted along the way (the owner) |
 | Language verdicts in their spec file's Discussion; this log keeps the product and the repository | accepted | 2026-12-05 | The agent's proposal, with the layout; the owner changed other parts of the layout, not this |
 | The drafts' write-up split into the spec files' Discussions; `drafts/` keeps what belongs to no subject | accepted | 2026-12-05 | The agent's proposal, with the layout; the owner changed other parts of the layout, not this |
 | A docs folder for scratch: `docs/scratchpad/` | rejected | 2026-12-05 | Not a doc: a scratchpad for samples, in `samples/scratchpad/` (the owner) |
 | Docs of about 150 lines at most | rejected | 2026-12-05 | The owner never set it; a long doc is fine when it is as simple and plain as it can be, without losing core information or becoming ambiguous (the owner) |
+| A spec file as a guide, in sections: Usage (with Details, and exit statuses for a command), Examples, Notes, Not decided, Change history, Design principles, Rejected ideas | accepted | 2026-12-06 | The spec files were ugly and hard to read, a meeting dump; a guide with examples instead (the owner). Replaces the Spec, Parsing, Notes and Discussion sections, and with them language verdicts in the Discussion |
+| A guide per subject, with a separate design record of verdicts, other languages and drafts | rejected | 2026-12-06 | Too long, and still ugly (the owner) |
+| What the earlier drafts hold, by subject, in [`drafts/subjects.md`](../drafts/subjects.md) | accepted | 2026-12-06 | The agent's choice, to keep the guides short, with the layout the owner approved; replaces the drafts' write-up in each spec file's Discussion |
 
 ## Product
 

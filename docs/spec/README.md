@@ -1,38 +1,35 @@
 # Language specification
 
-wsh, one file per scope: what the owner decided, its parsing rules, and everything discussed about it. What
-wsh is for and the qualities it keeps: [product](../design/product.md).
+wsh, one file per subject, written as a guide: how to use it, then what is open, how it came to be, and what
+was turned down. What wsh is for and the qualities it keeps: [product](../design/product.md). What the
+earlier drafts hold on each subject: [drafts by subject](../drafts/subjects.md).
 
-## A scope's file
+## A subject's file
 
-Sections in this order. Spec is always there; the others only when they hold something.
+Short and plain: a subject reads in a few minutes. Sections in this order; a section with nothing in it is
+left out, except Usage.
 
-- **Spec:** only what the owner decided, in the owner's terms and as close to the owner's words as possible,
-  with its source. It reads alone: what wsh is and does, stated plainly, with no reasons or history; every
-  decision is here, even one reached in the Discussion. "Nothing decided yet" when empty. An example uses as
-  little else as it can, and nothing likely to change, such as a command still being designed, so it stays
-  right when another subject changes.
-- **Parsing:** how the decided syntax is read, as the owner decided it.
-- **Notes:** what the agent adds about Spec and Parsing. Each note says what it is:
+- **Usage:** what its full `--help` would show: the syntax, then each option or form. A command also lists
+  its exit statuses. A **Details** subsection gives the rules the help text has no room for. "Nothing decided
+  yet" when empty.
+- **Examples:** a few short use cases, each with its result as a comment. An example uses as little else as
+  it can, and nothing likely to change, such as a command still being designed.
+- **Notes:** a short list of gotchas and things to remember.
+- **Not decided:** what is still open, one line each; the owner's direction and the options when there are
+  any.
+- **Change history:** newest first, one line a day: what the owner decided. The last line sums up the earlier
+  drafts.
+- **Design principles:** the ideas the subject follows, one line each.
+- **Rejected ideas:** what was ruled out by a constraint or a choice, where the idea comes from, and why not.
+  A rejected idea is not proposed again unless the owner reopens it.
 
-  > **Inferred:** concluded from the owner's text or examples; the owner has not said it.
-
-  > **Guessed:** no basis in the owner's text.
-
-  > **Interpretation:** the agent's reading of words that can mean more than one thing.
-
-  > **Not decided:** what the owner's text leaves unfinished, repeats or contradicts.
-
-- **Discussion:** nothing in it is decided. The owner's verdicts and their reasons, the owner's direction,
-  open questions, and what the earlier drafts hold on the scope. The drafts parts are the agent's reading of
-  the [drafts](../drafts/README.md), waiting for the owner to check; *inferred* marks what the agent
-  concluded instead of read.
-
-A decision is the best option known now, and changes when the owner reopens it.
+Usage, Examples and Notes hold only what the owner decided, in the owner's terms. What the agent concluded and
+the owner has not said is tagged *(inferred)* where it stands. A decision is the best option known now, and
+changes when the owner reopens it.
 
 ## Core
 
-Rules every scope follows.
+Rules every subject follows.
 
 | File | Covers |
 |---|---|
@@ -45,11 +42,9 @@ Rules every scope follows.
 
 ## Commands
 
-Not allowed in computations; a command can still return a value.
-
 | File | Covers |
 |---|---|
-| [commands](commands/README.md) | What a command is; the builtins of the drafts, `clear` among them |
+| [commands](commands/README.md) | What every command has: `--help`, a returned value |
 | [echo](commands/echo.md) | Printing text |
 | [dbg](commands/dbg.md) | Running a command only when debugging |
 | [datetime](commands/datetime.md) | Dates and times from the clock |
@@ -58,11 +53,9 @@ Not allowed in computations; a command can still return a value.
 
 ## Statements
 
-Can be used in computations.
-
 | File | Covers |
 |---|---|
-| [statements](statements/README.md) | What a statement is |
+| [statements](statements/README.md) | `set` and `fn` |
 | [set](statements/set.md) | Setting a variable; `unset` |
 | [fn](statements/fn.md) | Defining and calling a function; `return` |
 

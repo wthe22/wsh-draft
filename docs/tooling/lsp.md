@@ -13,4 +13,4 @@ The LSP:
 
 ## Discussion
 
-Why a misspelt name is the LSP's job, not the language's: [variables](../spec/core/variables.md#verdicts).
+Why a misspelt name is the LSP's job, not the language's: [variables](../spec/core/variables.md#rejected-ideas).

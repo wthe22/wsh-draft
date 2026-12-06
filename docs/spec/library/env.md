@@ -1,57 +1,68 @@
 # Environment
 
-What a script reads of the world it runs in: `$env`, `$sh`, `$args`. Dates and times:
+What a script reads of the world it runs in: `$env`, `$args`, `$sh`. Dates and times:
 [datetime](../commands/datetime.md).
 
-## Spec
+## Usage
 
-**Source:** the owner, 2026-12-06: the scratchpad prototype (`sample-draft.sh`) and the owner's answers on it.
+```
+$env.NAME         An environment variable, as the OS has it; can be changed
+$args             The arguments of the script, or of the function it is read in
+$args.0           The first argument
+$sh.OS_NAME       The name of the OS the script runs on
+$sh.OS_VERSION    The version of the OS
+```
 
-- `$env` holds the environment variables, as the OS has them: `$env.PATH`.
+### Details
+
+- `$env` holds the environment variables exactly as the OS has them.
 - `$env` can be read and changed. A change reaches the programs the script runs after it.
-- `$args` holds the arguments, of the script or of the function it is read in. `$args.0` is the first
-  argument; the script's or function's name is not in `$args`.
-- `$sh.OS_NAME` and `$sh.OS_VERSION`: the name and the version of the OS the script runs on.
+- `$args` holds only the arguments: the script's or the function's name is not in it.
+- A name is under `$env` only where the OS has it *(inferred)*. Windows has `USERPROFILE`, `USERNAME` and
+  `COMPUTERNAME` where Linux has `HOME` and `USER`; Linux passes `HOSTNAME` to programs only when it is
+  exported, and names its temp folder `TMPDIR`, often not set.
+
+## Examples
+
+```
+# run as: wsh greet.sh Ada Lin
+echo $args.0          # Ada
+echo $args.1          # Lin
+
+echo $env.PATH        # /usr/local/bin:/usr/bin:/bin
+```
 
 ## Notes
 
-> **Inferred:** a name is under `$env` only where the OS has it. Windows has `USERPROFILE`, `USERNAME` and
-> `COMPUTERNAME` where Linux has `HOME` and `USER`; Linux passes `HOSTNAME` to programs only when it is
-> exported, and names its temp folder `TMPDIR`, often not set.
+- `$args.0` is the first argument, not the script's name as bash's `$0` or C's `argv[0]`.
+- `$env` is not the same on every OS: `$env.HOME` is not set on Windows *(inferred)*.
 
-> **Not decided:** Windows ignores case in environment names, and its path variable is named `Path`: whether
-> `$env.PATH` finds it there.
+## Not decided
 
-> **Not decided:** the values of `$sh.OS_NAME` and `$sh.OS_VERSION`. The agent recommended `windows`,
-> `linux` and `macos`, as Rust's `std::env::consts::OS`, with WSL as `linux`; and the version as the OS
-> reports it (`10.0.26100`).
+- Whether `$env.PATH` finds Windows's `Path`: Windows ignores case in environment names.
+- The values of `$sh.OS_NAME` and `$sh.OS_VERSION`. The agent recommends `windows`, `linux` and `macos`, as
+  Rust's `std::env::consts::OS`, with WSL as `linux`; and the version as the OS reports it (`10.0.26100`).
+- Portable values for the home and temp folders, the user and the computer name.
+- `$sh.FN_NAME`, the name of the function it is read in (the owner's idea).
+- The rest of `$sh` in the owner's prototype: `SCRIPT_PATH`, `LAST_EXIT_CODE`, `PID`, `CONSOLE_WIDTH`,
+  `CONSOLE_HEIGHT`, `CONSOLE_BUFFER_LINES`; and whether all of `$sh` is read-only.
 
-> **Not decided:** portable values for the home and temp folders, the user and the computer name, which
-> `$env` does not give on every platform.
+## Change history
 
-## Discussion
+- **2026-12-06:** `$env` as the OS has it, read and write; `$args`, from `$args.0`; `$sh.OS_NAME` and
+  `$sh.OS_VERSION`.
+- **Earlier drafts:** special variables in `wsh-spec.sh` and the samples
+  ([drafts](../../drafts/subjects.md#variables)).
 
-### Verdicts
+## Design principles
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| `$env` read-only (the owner's prototype asked) | rejected | 2026-12-06 | A script must be able to give the programs it runs a variable, such as `JAVA_HOME`: read and write (the owner) |
-| `$env` holds exactly what the OS has | accepted | 2026-12-06 | The owner prefers it. Weighed: the names differ per platform (Windows `USERPROFILE`, Linux `HOME`) |
-| `$sh.OS`, the OS's name only, as Rust's `std::env::consts::OS` and Go's `GOOS` | rejected | 2026-12-06 | `$sh.OS_NAME` and `$sh.OS_VERSION` (the owner). Weighed: scripts branch on the name nearly always; the family, the architecture and the distribution were also offered |
-| `$args.0` the script's or function's name, `$args.1` the first argument (the owner's prototype), as in C, bash, Python and Rust | rejected | 2026-12-06 | `for a in $args` would start with the name, Python's `sys.argv[1:]` trap, and repeat `$sh.SCRIPT_PATH`. `$args.0` is the first argument, as PowerShell's `$args` and Ruby's `ARGV` (the agent's proposal; it makes sense, the owner) |
+- **`$env` is the OS's.** wsh adds nothing to it and renames nothing.
+- **`$args` holds only the arguments**, so going through `$args` never meets the name.
 
-### Open
+## Rejected ideas
 
-- **`$sh.FN_NAME`**, the name of the function it is read in (the owner's idea, 2026-12-06).
-
-### The owner's prototype
-
-`sample-draft.sh` (2026-12-06) also lists, under `$sh` ("shell specific?", "everything under this key is also
-read only?"): `SCRIPT_PATH`, `LAST_EXIT_CODE`, `PID`, `CONSOLE_WIDTH`, `CONSOLE_HEIGHT`,
-`CONSOLE_BUFFER_LINES`. Raised in chat: the console's size changes when its window is resized, as the time
-does; `CONSOLE_BUFFER_LINES` exists only in the Windows console; `LAST_EXIT_CODE` belongs with running
-programs.
-
-### In the earlier drafts
-
-The special variables of `wsh-spec.sh` and the samples: [variables](../core/variables.md#in-the-earlier-drafts).
+| Idea | Why not |
+|---|---|
+| `$env` read-only (the owner's prototype asked) | A script must be able to give the programs it runs a variable, such as `JAVA_HOME` |
+| `$sh.OS`, the OS's name only, as Rust's `std::env::consts::OS` and Go's `GOOS` | The name and the version: `$sh.OS_NAME`, `$sh.OS_VERSION` (the owner) |
+| `$args.0` the name and `$args.1` the first argument (the owner's prototype), as in C, bash, Python and Rust | Going through `$args` would start with the name, Python's `sys.argv[1:]` trap; and `$sh.SCRIPT_PATH` has it |

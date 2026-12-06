@@ -2,17 +2,16 @@
 
 `none`, and empty values.
 
-## Spec
+## Usage
 
 Nothing decided yet.
 
-## Discussion
+## Not decided
 
-### In the earlier drafts
+- Whether an empty value is an empty string or `none`: the drafts disagree (`son :` beside
+  `daughter : none` in `dtypes.ini`, `note: ,` in `packing.sh`).
 
-**Written:** `none` (`dtypes.ini`). `set` takes `--optional`; a wconf schema writes `int | none`.
+## Change history
 
-**Empty and none** — the drafts disagree: `dtypes.ini` writes `son :` (empty) beside `daughter : none`;
-`packing.sh` writes `note: ,`. Not written: is an empty value an empty string or none?
-
-The v2 code has no none yet ([engine](../../drafts/engine.md#data-types-v2)).
+- **Earlier drafts:** `none`; `set --optional`; `int | none` in a wconf schema
+  ([drafts](../../drafts/subjects.md#none)).

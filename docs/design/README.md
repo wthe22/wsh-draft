@@ -4,13 +4,12 @@ How wsh should be to write and read, from the product down to each subject of th
 experience comes first: the data model, lexer, parser and engine of [the prototype](../prototype/README.md)
 are designed afterwards, to make it real.
 
-The agent proposes one step at a time; the owner answers each open choice. A language step is written in
-the [spec](../spec/README.md) file of its subject: the proposal in its Discussion, what the owner decides in
-its Spec section.
+The agent proposes one step at a time, in chat; the owner answers each open choice. What the owner decides
+on a language step is written in the [spec](../spec/README.md) file of its subject.
 
 Every proposal the owner accepts or rejects is recorded with what was weighed at the time, so a rejected idea
-is not proposed again unless the owner reopens it: a language verdict in its spec file's Discussion, a
-verdict on the product or the repository in [decisions.md](decisions.md).
+is not proposed again unless the owner reopens it: a language verdict in its spec file's Change history and
+Rejected ideas, a verdict on the product or the repository in [decisions.md](decisions.md).
 
 ## Steps
 
@@ -29,11 +28,13 @@ A decision is the best option known now, not a final one: when a later step or t
 problem, the choice is reopened and the next best option taken. So a proposal does not deliberate long or
 rule things out early, and asks only what needs the owner's view.
 
-1. **Proposal.** The agent first reads what the owner already decided and what the earlier drafts hold on
-   the subject (its [spec](../spec/README.md) file), then writes the proposal in that file's Discussion: the
-   proposed text, then each open choice with its options and a recommended default, and an empty **Answer**
-   line. Read in one sitting. A choice that is hard to picture comes with code examples.
-2. **Review.** The owner writes an answer under each choice, and marks anything in the proposed text to change.
-3. **Settled.** What the owner decided goes into the file's Spec section, in the owner's terms. Each verdict,
-   accepted or rejected, goes with its reason into the Discussion's verdicts (or [decisions.md](decisions.md)
-   for the product and the repository), in the same change, and the step's state here becomes *settled*.
+1. **Proposal.** The agent first reads what the owner already decided (the subject's
+   [spec](../spec/README.md) file) and what the earlier drafts hold on it
+   ([drafts by subject](../drafts/subjects.md)), then proposes in chat: each open choice with its options and a
+   recommended default. Read in one sitting. A choice that is hard to picture comes with code examples; often
+   a comparison with other languages comes first.
+2. **Review.** The owner answers each choice, in chat or in a prototype in `samples/scratchpad/`.
+3. **Settled.** What the owner decided goes into the subject's spec file, in the owner's terms; each verdict,
+   accepted or rejected, into its Change history and Rejected ideas (or [decisions.md](decisions.md) for the
+   product and the repository), in the same change. What is still open stays in chat, noted in
+   `.agent/open-in-chat.md`.

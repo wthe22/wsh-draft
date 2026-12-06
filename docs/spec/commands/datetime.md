@@ -2,34 +2,31 @@
 
 Dates and times from the clock. The type: [datetime](../types/datetime.md).
 
-## Spec
+## Usage
 
-**Source:** the owner, 2026-12-06.
+```
+datetime …
 
-- One command gives dates and times: `datetime`, the name for now.
-- It can be used in computations.
+Give dates and times from the clock.
+```
 
-## Notes
+### Details
 
-> **Not decided:** how the two groups of commands, usable in computations and not, are named. Until then
-> [commands](README.md#spec) says a command is not allowed in a computation, and `datetime` is the
-> exception.
+- One command gives dates and times: `datetime`, the name for now. Its options are not designed yet.
 
-## Discussion
+## Not decided
 
-### Verdicts
+- The whole command, its name too: the owner designs and compares it later.
 
-| Proposal | Verdict | Day | Reason |
-|---|---|---|---|
-| The time as variables that change by themselves (the drafts' `TIME`, `DATE`, `DATETIME`) | rejected | 2026-12-06 | A command (the owner). Weighed: Batch's `%time%` gives another value each time it is read, written in the PC's locale |
-| A command for each: `date`, `time`, `datetime` | rejected | 2026-12-06 | One command for all, `datetime` for now (the owner) |
-| A command not allowed in computations | rejected | 2026-12-06 | It must be usable in computations (the owner). Weighed: Excel's `TODAY()` is allowed in a formula |
+## Change history
 
-### Open
+- **2026-12-06:** one command for dates and times, `datetime` for now, not variables.
+- **Earlier drafts:** `TIME`, `DATE` and `DATETIME`, variables worked out when read; `calendar.sh` runs the
+  program `date` ([drafts](../../drafts/subjects.md#datetime-command)).
 
-- **The whole command:** the owner designs and compares it later (2026-12-06).
+## Rejected ideas
 
-### In the earlier drafts
-
-- `wsh-spec.sh`: `TIME`, `DATE` and `DATETIME`, variables worked out when read.
-- `calendar.sh`: `${date +%Y-%m-%d}`, the program `date`.
+| Idea | Why not |
+|---|---|
+| Variables that change by themselves: the drafts' `TIME`, `DATE`, `DATETIME`, as Batch's `%time%` | A command (the owner). Batch's `%time%` gives another value each time it is read, in the PC's locale |
+| A command each: `date`, `time`, `datetime` | One command for all (the owner) |

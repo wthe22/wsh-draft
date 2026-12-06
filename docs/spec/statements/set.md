@@ -1,49 +1,39 @@
 # set
 
-Setting a variable, and `unset`. How a variable is read: [variables](../core/variables.md).
+Setting a variable. How a variable is read and copied: [variables](../core/variables.md).
 
-## Spec
+## Usage
 
-**Source:** the owner's `set` page (2026-07-05).
+```
+set NAME = VALUE
+```
+
+### Details
+
+- Creating a variable and changing one are written the same way ([variables](../core/variables.md)).
+- A value is always copied: after `set him = $you`, changing `$him` leaves `$you` as it was
+  ([variables](../core/variables.md)).
+
+## Examples
 
 ```
 set num = 1
 set str = "hello"
 set date = 2026-06-29
+
+echo $str                # hello
 ```
 
-**Source:** the owner, 2026-12-05.
+## Not decided
 
-`set` is a statement: it can be used in computations.
+- The owner's `set` page ends with an unfinished line, `set ` alone.
+- The owner's prototype writes a calculation straight after `=` (`set n = $n * 2`) and a block as the value
+  (`set result = { … }`) ([drafts](../../drafts/subjects.md#set)).
+- The rest of the drafts' `set`: `+=` and the other operators, type options such as `--int` and `--const`,
+  paths into a value (`set java.min_memory = 1024`), and `unset`.
 
-## Notes
+## Change history
 
-> **Not decided:** the owner's page ends with an unfinished line, `set ` alone.
-
-## Discussion
-
-### The owner's prototypes
-
-[`samples/scratchpad/dummy.sh`](../../../samples/scratchpad/dummy.sh) (2026-12-05):
-
-- `set` everywhere, inside a block too: `set n = 1`.
-- A calculation written straight after `=`, with no `$[ ]`: `set n = $n * 2`.
-- A block as the value: `set result = { … }` ([blocks](../core/blocks.md#the-owners-prototypes)).
-- Creating and changing a variable look the same: [variables](../core/variables.md#verdicts).
-
-### In the earlier drafts
-
-`set <options> var op value` (`wsh-spec.sh`):
-
-- **Operators:** `= += -= *= /= %= ^=`. `+=` adds to a number and appends to a list:
-  `set data."24 Sep".items += { … }`.
-- **Type options:** `--int --str --float --datetime --date --time --bool --mapping --list --optional`, and
-  `--const` (`argparse-v1.sh`).
-- **What it names:** a path into a value (`set java.min_memory = 1024`, `set data."24 Sep".items`), a name
-  built from text (`set $"luminance.{c}" = …`), or the variable another one names (`set ${color} /= 255`
-  changes `r` when `color` holds `r`).
-- **`unset var`** removes a variable.
-- **Its type** is decided by the look of the value (inferred): [words](../core/words.md).
-
-In the AI-written code, `set` computes through 64-bit floats (`"10" += "5"` gives `15.0`) and `*=` on a
-missing variable gives `0` without an error ([engine](../../drafts/engine.md#where-the-ai-code-leaves-the-design)).
+- **2026-07-05:** the owner's `set` page: `set num = 1`.
+- **Earlier drafts:** `set <options> var op value`, with operators `= += -= *= /= %= ^=`, type options and
+  `unset var` ([drafts](../../drafts/subjects.md#set)).

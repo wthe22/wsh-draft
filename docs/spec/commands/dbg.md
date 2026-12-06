@@ -1,27 +1,28 @@
 # dbg
 
-Running a command only when debugging.
+## Usage
 
-## Spec
+```
+dbg COMMAND [ARGS...]
 
-**Source:** the owner, 2026-12-06: the scratchpad prototype (`sample-draft.sh`).
+Run the command only when the script is run with --debug.
+```
 
-- `dbg <command>` runs the command only when the script is run with `--debug`.
+## Examples
 
-## Discussion
+```
+dbg echo $"count: {count}"     # printed only when debugging
+```
 
-### Open
+## Not decided
 
-The owner decides later (2026-12-06). The agent's recommendations:
+The owner decides these later. The agent's recommendations:
 
-- **Whose `--debug`:** wsh's (`wsh --debug script.sh`), so it never clashes with a script that has its own
-  `--debug` option ([argparse](argparse.md)).
-- **Where its output goes:** to stderr. Inside a function called as `$( … )`, a `dbg echo $x` writing to
-  stdout would become part of the function's result, so a debug run would compute something else.
-- **Checked when debug is off:** yes, so a misspelt name in a `dbg` line is found before every run, not only
-  debug runs.
+- Whose `--debug`: wsh's (`wsh --debug script.sh`), so it never clashes with a script's own `--debug`.
+- Where its output goes: stderr. Inside a function called as `$( … )`, a `dbg echo` to stdout would become
+  part of the function's result.
+- Whether a `dbg` line is checked when debug is off: yes, so a misspelt name is found before every run.
 
-### In other languages
+## Change history
 
-Rust's `dbg!(x)` writes the file, the line, the expression and its value to stderr, and returns the value.
-Python's `f"{x=}"` writes `x=5`.
+- **2026-12-06:** `dbg COMMAND` runs the command only when debugging (the owner's scratchpad prototype).
