@@ -21,7 +21,8 @@ Printing text.
 - `-n`: no newline at the end. The output is always flushed.
 - `-c`: clears the line before writing.
 - `--bg COLOR` and `--fg COLOR`: the background and text colours. A colour is a single hex digit `H`, `RGB`,
-  `RRGGBB` or an ANSI name.
+  `RRGGBB` or an ANSI name: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, and the
+  same with `bright-` (`bright-red`).
 - `echo` has no option for stderr: its output is redirected, with a syntax like `1>&2`, not final yet
   ([lines](../core/lines.md)).
 - Output that is not a terminal is not `echo`'s to manage: the program detects it, or a flag is given.
@@ -44,9 +45,7 @@ Printing text.
 
 > **Inferred:** `echo` alone writes an empty line; every menu in the drafts uses it.
 
-> **Not decided:** the exact ANSI names, and whether digits and names may be written in either case. The
-> agent's recommendation: `black red green yellow blue magenta cyan white`, and the same with `bright-`
-> (`bright-red`).
+> **Not decided:** whether hex digits and colour names may be written in either case.
 
 ## Discussion
 
@@ -60,6 +59,7 @@ Printing text.
 | `-c <bg><fg>`: colours by two hex digits, as Batch's `color 0A` (the drafts) | rejected | 2026-12-06 | The owner's prototype gives colours `--bg` and `--fg`, and `-c` clears the line |
 | A colour by an ANSI name or `#RRGGBB` only, no single digit, so each colour has one way to write it | rejected | 2026-12-06 | `H`, `RGB`, `RRGGBB` and ANSI names are all allowed; RGB is useful (the owner) |
 | ANSI names, not PowerShell's or Batch's | accepted | 2026-12-06 | Terminal themes use them (Windows Terminal: `red`, `brightRed`), so a script's colours follow the user's theme; the same name is a different colour in each system (the table below) |
+| The names `black` … `white`, and `bright-black` … `bright-white` | accepted | 2026-12-06 | The agent's recommendation; fine (the owner) |
 | `echo` leaves colour and `-c` out when the output is not a terminal, as `ls --color=auto` and git do | rejected | 2026-12-06 | The program detects it or a flag is given, so `echo` keeps no state (the owner) |
 
 ### Open

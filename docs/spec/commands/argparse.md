@@ -7,14 +7,15 @@ Declaring the arguments a command or function takes, and parsing them.
 **Source:** the owner, 2026-12-06.
 
 - Only an unquoted word can be an option. A quoted word is never an option.
+- A value from a variable is not an option: `echo $x`, with `x` holding `-n`, writes `-n`. A special syntax
+  makes a value an option.
 
 ## Notes
 
 > **Inferred:** `echo "-n"` writes `-n`.
 
-> **Not decided:** whether a value from a variable can be an option: `echo $x`, with `x` holding `-n`. The
-> agent's recommendation, which the owner answered with this rule: only a word written in the script, so
-> `$x` never is.
+> **Not decided:** the special syntax that makes a value an option. The owner has one in mind; it is not
+> written yet. `$!( … )` in `argparse-v1.sh` wraps `argparse` calls and may be something else.
 
 ## Discussion
 
@@ -23,6 +24,7 @@ Declaring the arguments a command or function takes, and parsing them.
 | Proposal | Verdict | Day | Reason |
 |---|---|---|---|
 | Only an unquoted word can be an option; a quoted word never is | accepted | 2026-12-06 | Rules out many unexpected problems (the owner). In bash quotes do not matter: `echo "-n"` writes nothing, and a variable holding `-n` does the same |
+| A value from a variable is never an option, only a word written in the script | accepted | 2026-12-06 | The owner has a special syntax for a value meant as an option |
 
 ### In the earlier drafts
 
