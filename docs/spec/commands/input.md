@@ -16,6 +16,10 @@ Reading input from the user: `input`, and `read` in the older drafts.
 - `--default X`: entering nothing gives `X`. Without it, nothing gives an empty string.
 - `-s | --hidden`: hidden, for passwords. Nothing is shown while typing.
 - `-t N`: a time limit in milliseconds. When it runs out, `input` returns the default.
+- `--keypress`: a single key. It gives the character of a printable key (`y`, `Y`), and a name for any other
+  key: `enter`, `escape`, `up`, `f1`, `ctrl+a`, `alt+x`. The key is shown unless `-s` is given: the
+  character, and nothing for a named key. For now; to be re-evaluated later.
+- Reading data until the end of input is not `input`'s: it goes to another command.
 - End of input stops the program, for now.
 
 ## Notes
@@ -36,6 +40,13 @@ Reading input from the user: `input`, and `read` in the older drafts.
 
 > **Not decided:** what happens to text typed before the time runs out. The agent recommended dropping it.
 
+> **Inferred:** `--keypress --default` without `-t` is an error found before running: a key is never
+> nothing, so the default could never be used. The agent proposed it in the message the owner answered
+> "sure, for now".
+
+> **Not decided:** the full list of key names, and how Ctrl, Alt and Shift are written with a named key
+> (`ctrl+up`).
+
 ## Discussion
 
 ### Verdicts
@@ -51,11 +62,28 @@ Reading input from the user: `input`, and `read` in the older drafts.
 | A `*` for each character typed while hidden, as PowerShell's `-MaskInput` | rejected | 2026-12-06 | Show nothing (the owner); the length of a password does not show either |
 | Moving to the next line after hidden input, as Python's `getpass` (bash's `read -s` does not) | accepted | 2026-12-06 | Better if `input` always moves to the next line (the owner) |
 | A timeout returns the default, not an empty string or an error | accepted | 2026-12-06 | The owner. Weighed: Batch's `choice /t` requires a default too |
+| `--read-all` (and `--read`) in `input`: reading data until the end of input | rejected | 2026-12-06 | Significantly different, so another command (the owner). Weighed: end of input is its normal finish, where `input` stops the program; nothing on screen moves to the next line, and `-s` and `--default` mean nothing for it |
+| With `--keypress`, the key shown unless `-s` is given | accepted | 2026-12-06 | The owner |
+| `--keypress` gives the character of a printable key and a name for any other; shows the character, nothing for a named key | accepted, for now | 2026-12-06 | To be re-evaluated later (the owner). Weighed: what a terminal sends (below) |
 
 ### Open
 
-- **`--keypress` and `--read-all`** (and `--read`): the owner is considering moving them to another command
-  (2026-12-06), since they do not go well with the other options.
+- **Reading data** (until end of input, or line by line) goes to another command, not designed yet.
+
+### Keys in a terminal
+
+What a program can see of a key, weighed for `--keypress` (2026-12-06):
+
+- **Terminals** (Linux, macOS, Windows Terminal) send characters, not keys. Shift changes the character
+  (`a` becomes `A`) and alone sends nothing. Ctrl with a letter sends a control character (Ctrl+A is `\x01`);
+  Ctrl+I is Tab, Ctrl+M is Enter and Ctrl+[ is Escape. Alt sends Escape before the key. Arrow and function
+  keys send sequences: Up is `\e[A`, Ctrl+Up is `\e[1;5A`.
+- **The Windows console API** gives key events: the key, its character, and flags for Shift, Ctrl and Alt;
+  it sees a modifier pressed alone.
+- **Libraries** give the key and its modifiers on every platform: Rust's crossterm, .NET's
+  `Console.ReadKey()`.
+- **So what works everywhere** is a character, a named key, and Ctrl or Alt with a key; not a modifier alone,
+  nor Ctrl+I told apart from Tab.
 
 What a command may not do in computations: [commands](README.md#verdicts).
 
