@@ -49,7 +49,7 @@ The drafts disagree:
 - Not written anywhere: where `$name` ends. `${name}` marks its end; with `$name`, is `echo $name.txt` the key
   `txt` of `name`, or `name` followed by `.txt`? Decided: [expansions](expansions.md#spec).
 
-**Special variables** (`wsh-spec.sh`): constants `PID`, `SCRIPT`, `FN` (the current function); from the
+**Special variables** (`wsh-spec.sh`; what the owner decided since: [env](../library/env.md)): constants `PID`, `SCRIPT`, `FN` (the current function); from the
 environment `PATH`, `OS`, `HOSTNAME`; worked out when read `TIME`, `DATE`, `DATETIME`, `TMP`, `USERNAME`.
 The samples also use `PWD` (kept by `cd`), `args`, and `SOFTWARE` (a script's metadata, filled by its
 `metadata` function in `mcsm.sh`, inferred).

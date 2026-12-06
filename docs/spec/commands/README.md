@@ -15,6 +15,10 @@ What a command is, and the builtin commands of the drafts. Statements, which can
 
 ## Notes
 
+> **Not decided:** how the two groups of commands, usable in computations and not, are named.
+> [datetime](datetime.md) is a command usable in computations (the owner, 2026-12-06); until the groups are
+> named, it is the exception to "a command is not allowed in a computation".
+
 > **Inferred:** `argparse` is a command. The owner listed it among the commands before commands and
 > statements were split, and has not placed it since.
 

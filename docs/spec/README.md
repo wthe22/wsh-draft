@@ -52,6 +52,7 @@ Not allowed in computations; a command can still return a value.
 | [commands](commands/README.md) | What a command is; the builtins of the drafts, `clear` among them |
 | [echo](commands/echo.md) | Printing text |
 | [dbg](commands/dbg.md) | Running a command only when debugging |
+| [datetime](commands/datetime.md) | Dates and times from the clock |
 | [input](commands/input.md) | Reading input: `input`, `read` |
 | [argparse](commands/argparse.md) | Declaring and parsing a command's arguments |
 
@@ -97,3 +98,4 @@ Built-in values and their methods.
 | File | Covers |
 |---|---|
 | [random](library/random.md) | Random numbers: `$random` |
+| [env](library/env.md) | The environment: `$env`, `$sh`, `$args` |
