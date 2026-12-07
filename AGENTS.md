@@ -33,7 +33,8 @@ Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`,
 Only when needed: the TOML 1.0 text (`docs/reference/toml.md`); how other shells and languages redirect output
 (`docs/reference/redirection.md`) and pipe it (`docs/reference/pipes.md`); how they read a file line by line
 (`docs/reference/read-lines.md`); how languages and databases define structs and schemas
-(`docs/reference/structs.md`).
+(`docs/reference/structs.md`); how they read a script and which mistakes they find before running
+(`docs/reference/parsing.md`).
 
 ## Hard rules
 
