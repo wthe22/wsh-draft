@@ -63,8 +63,8 @@ Methods:
 
 # Splits the string into parts
 .split(chars: list|str = ' ') -> list[str]
-.split_first(chars: list|str = ' ') -> list[str]
-.split_last(chars: list|str = ' ') -> list[str]
+.split_first(n: int = 1, chars: list|str = ' ') -> list[str]
+.split_last(n: int = 1, chars: list|str = ' ') -> list[str]
 
 # Check string (true/false)
 .contains(str) -> bool
