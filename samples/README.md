@@ -9,7 +9,8 @@ syntax of the earlier drafts, not of the spec; what they show is written up by s
 |---|---|---|
 | `excel.md` | 2026-07 | Formula functions and formula examples |
 | `argparse-v1.sh` | 2026-03 | How a script declares its arguments |
-| `v1/*.sh` | 2026-01 | wsh programs: a calendar menu (`calendar.sh`), colour contrast ratios (`ccratio.sh`), a Minecraft server manager (`mcsm.sh`), an INI parser (`ini_parse.sh`), packing records (`packing.sh`), variables (`basic.sh`), loops and functions (`blocks.sh`), and an overview of the whole language (`wsh-spec.sh`) |
+| `wip/*.sh` | | The owner's latest samples, work in progress: setting up a Python venv (`py-setup.sh`), structs for orders read from CSV (`read-csv.sh`) |
+| `v1/*.sh` | 2026-01 | An old design, outdated. wsh programs: a calendar menu (`calendar.sh`), colour contrast ratios (`ccratio.sh`), a Minecraft server manager (`mcsm.sh`), an INI parser (`ini_parse.sh`), packing records (`packing.sh`), variables (`basic.sh`), loops and functions (`blocks.sh`), and an overview of the whole language (`wsh-spec.sh`) |
 | `v1/*.bat`, `v1/ccratio.py` | | The same programs in Batch and Python, to compare |
 | `v1/sample.py`, `v1/dummy.py` | | Short Python programs |
 
