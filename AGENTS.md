@@ -34,7 +34,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`); how other shells
 (`docs/reference/redirection.md`) and pipe it (`docs/reference/pipes.md`); how they read a file line by line
 (`docs/reference/read-lines.md`); how languages and databases define structs and schemas
 (`docs/reference/structs.md`); how they read a script and which mistakes they find before running
-(`docs/reference/parsing.md`).
+(`docs/reference/parsing.md`); how they put values into a command's words and into a string
+(`docs/reference/expansions.md`).
 
 ## Hard rules
 
