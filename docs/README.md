@@ -32,4 +32,6 @@ shells and languages do a thing: `reference/`.
 - **Decisions first.** A doc that holds decisions states them first and plainly, so they read alone; reasons
   and discussion come after. A reader never has to go through a discussion to learn what was decided.
 - **One home per fact.** Link instead of repeating.
+- **Comparisons: syntax and features.** A comparison in `reference/` holds the syntax and the features, side
+  by side. Anything beyond that (behaviour, traps, notes) goes in one section after them, apart.
 - **Names over numbers.** Refer to a file or a section by its name.
