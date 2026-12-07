@@ -17,7 +17,7 @@ syntax of the earlier drafts, not of the spec; what they show is written up by s
 [`scratchpad/`](scratchpad/README.md): sample code tried while designing; nothing in it is decided.
 
 `review/`: cases set aside for the owner to review, such as where commands and expressions meet
-(`commands-meet-expressions.sh`); nothing in it is decided.
+(`commands-meet-expressions.md`); nothing in it is decided.
 
 Not copied: the `.tok` and `.ast` files in `wsh3/samples/v1/`, token and syntax-tree dumps made by the `wtok`
 experiments.
