@@ -36,7 +36,8 @@ Only when needed: the TOML 1.0 text (`docs/reference/toml.md`); how other shells
 (`docs/reference/structs.md`); how they read a script and which mistakes they find before running
 (`docs/reference/parsing.md`); how they put values into a command's words and into a string
 (`docs/reference/expansions.md`); how they write a step that does nothing (`docs/reference/noop.md`); how
-they check whether a variable is set (`docs/reference/is-set.md`).
+they check whether a variable is set (`docs/reference/is-set.md`); how they run another script, bring in its
+names and add a layer that can be removed, such as activating a Python venv (`docs/reference/sourcing.md`).
 
 ## Hard rules
 
