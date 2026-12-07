@@ -14,19 +14,15 @@ $[ … ]                           Expression block: what is inside is evaluated
 
 - `if`, `for`, `loop`, `match` and the like are commands. Inside `$[ … ]` they are expressions and give a
   value: `set result = $[for name in $items { … }]`.
-- Evaluation only happens in `$[ … ]`. Outside it nothing is computed: `[1 -2]` is the list `[1, -2]`, not
-  `[-1]`, and `set n = $[$n * 2]` needs its `$[ ]`.
+- Evaluation only happens in `$[ … ]`. Outside it nothing is computed: `set n = $[$n * 2]` needs its `$[ ]`.
 - As a command's argument, `for` is a word: `echo for name in $items { … }` does not run the `for`
   *(inferred)*.
 
 ## Examples
 
 ```
-for n in [1 -2] {
-    echo $n
-}
-# 1
-# -2: two items, nothing is computed
+set n = 3
+set double = $[$n * 2]     # 6
 ```
 
 ## Not decided

@@ -56,13 +56,12 @@ set area = $w * $h                              #       ... and multiplies here
 
 # ---- 3. Data: lists, maps, records (from wip/read-csv.sh) ------------------------------------------
 
-set fruits = [apple banana coconut]             # seam: decided: bare words in a list are text. In an
+set fruits = [apple, banana, coconut]          # seam: decided: bare words in a list are text. In an
                                                 #       expression, apple reads like a name
-set offsets = [1 -2]                            # seam: decided: two items. As an expression: [-1]
 set date = 2026-06-29                           # seam: as an expression, 2026 - 6 - 29 = 1991
 
-set units = {kg: 1000 g: 1}                     # seam: kg is text before :, and a value after it reads
-set weight = {value: 5 unit: kg}                #       like a name
+set units = {kg: 1000, g: 1}                    # seam: kg is text before :, and a value after it reads
+set weight = {value: 5, unit: kg}               #       like a name
 
 struct OrderItem {
     field id: str
@@ -70,11 +69,11 @@ struct OrderItem {
 }
 
 set items = [
-    OrderItem{id: "A1", qty: 2}                 # as in read-csv.sh; the spec makes one with $OrderItem( )
-    OrderItem{id: "B7", qty: 1}
+    OrderItem{id: "A1", qty: 2},                # as in read-csv.sh; the spec makes one with $OrderItem( )
+    OrderItem{id: "B7", qty: 1},
 ]
 set items = [$OrderItem("A1", 2), $OrderItem("B7", 1)]    # the spec's form
-set around = [$n - 1 $n $n + 1]                 # seam: spaces separate items: three items, or seven?
+set around = [$n - 1, $n, $n + 1]               # commas separate items (decided 2026-12-07)
 
 set rows = $read_csv("orders.csv")              # a wsh function: $f( ), with quoted text
 set count = 0

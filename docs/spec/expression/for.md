@@ -28,7 +28,7 @@ for <var> in <list/iterable> {
 
 ```
 set num = 0
-for word in [apple banana coconut] {
+for word in [apple, banana, coconut] {
     set num += 1
     echo $"{num}. {word}"
 }
@@ -43,7 +43,7 @@ set names = $[for o in $orders {
 }]
 # ["ADA", "LIN"]
 
-for pair in {I: 1 V: 5 X: 10} {
+for pair in {I: 1, V: 5, X: 10} {
     set [key, value] = $pair
     echo $"{key}: {value}"
 }

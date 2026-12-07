@@ -22,7 +22,7 @@ $random.weighted(WEIGHTS)    The index of an item, picked by the weights in a li
 ```
 echo $random.int(1, 6)              # 4: a die roll; 6 can come up
 echo $random.float(0, 2)            # 1.37
-echo $random.weighted([1 2 3 4])    # 3: index 3 comes up 4 times in 10
+echo $random.weighted([1, 2, 3, 4]) # 3: index 3 comes up 4 times in 10
 ```
 
 ## Notes
