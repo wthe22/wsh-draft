@@ -30,7 +30,8 @@ Rust workspace, one repository, two crates: `crates/proto` (package `wsh-proto`,
 | Where a doc belongs, how docs are written | `docs/README.md` |
 | Resuming a design subject: questions raised in chat and not settled yet | `.agent/open-in-chat.md` |
 
-Only when needed: the TOML 1.0 text (`docs/reference/toml.md`).
+Only when needed: the TOML 1.0 text (`docs/reference/toml.md`); how other shells and languages redirect output
+(`docs/reference/redirection.md`).
 
 ## Hard rules
 

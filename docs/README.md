@@ -11,14 +11,15 @@ scratchpad for trying code: [`../samples/`](../samples/README.md).
 | [`tooling/`](tooling/README.md) | The tools around the language, one file per tool: the LSP, and later the formatter, error messages, the prompt, built-in help | the agent; the decided parts only from the owner's decisions |
 | [`prototype/`](prototype/README.md) | The prototype's parts in order, each part's proposal, its open choices and its review state | the agent; the owner reviews |
 | [`development/`](development/README.md) | How the code is set up, built and checked, and the rules every line of code follows | both |
-| [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md) | — |
+| [`reference/`](reference/) | Outside documents kept for reference, not ours to change: [TOML 1.0](reference/toml.md). How other shells and languages do a thing: [redirection](reference/redirection.md). Nothing about wsh's spec, samples or design | outside authors; the comparisons by the agent |
 | [`drafts/`](drafts/README.md) | What the earlier drafts hold outside any subject: their sources, who wrote which code, the code as built, wconf and wdocs | the agent, from the owner's drafts; the owner checks |
 
 Where is a statement written? What wsh is for: `design/product.md`. Anything the owner decided about one
 subject of the language, what is still open on it and what was turned down: that subject's file in `spec/`;
 what the earlier drafts had on it: `drafts/subjects.md`. A proposal: in chat. A tool around the language (the LSP, the formatter): its file in
 `tooling/`. How the interpreter is built, or a choice about it: `prototype/`, in its
-part. How the code is set up or checked: `development/`. The earlier drafts: `drafts/`.
+part. How the code is set up or checked: `development/`. The earlier drafts: `drafts/`. How other
+shells and languages do a thing: `reference/`.
 
 ## Writing rules
 
