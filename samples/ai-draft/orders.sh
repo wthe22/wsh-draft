@@ -14,11 +14,13 @@ struct OrderItem {
     field qty: int = 1
 }
 
+enum Status { pending, paid, shipped, cancelled }
+
 struct Order {
     field id: str
-    field create_time: datetime
+    field create_time: datetime = $(datetime)      # worked out each time an order is made
     field items: list[OrderItem]
-    field paid: bool = false
+    field status: Status = pending
 }
 
 struct ItemUsage {
@@ -26,7 +28,7 @@ struct ItemUsage {
     field qty: int = 0
 
     # Computed, so a method only: wip had a field and a method both named total.
-    fn total() -> float {
+    fn total(self) -> float {
         $self.qty * $self.item.price
     }
 }
@@ -40,11 +42,11 @@ fn main() {
         {id: I3, sku: "NB-A5", name: Notebook, price: 3.20},
     ]
 
-    # Dummy orders
+    # Dummy orders. status: shipped is read as a Status, because the field's type is known.
     set orders: list[Order] = [
-        {id: O1, create_time: 2026-12-01_09:30:00, items: [{id: I1, qty: 2}, {id: I3}], paid: true},
+        {id: O1, create_time: 2026-12-01_09:30:00, items: [{id: I1, qty: 2}, {id: I3}], status: shipped},
         {id: O2, create_time: 2026-12-02_14:05:00, items: [{id: I2, qty: 5}]},
-        {id: O3, create_time: 2026-12-03_11:00:00, items: [{id: I1}, {id: I2}, {id: I3, qty: 2}]},
+        {id: O3, items: [{id: I1}, {id: I2}, {id: I3, qty: 2}]},
     ]
 
     # Calculate: one ItemUsage per item, by item id
@@ -65,10 +67,21 @@ fn main() {
     echo $"Total: {totals.sum():.2f}"
 
     set unpaid = for order in $orders {
-        if $order.paid { skip }
+        if $order.status != pending { skip }
         $order.id
     }
     echo Unpaid orders: $unpaid.join(", ")
+
+    # Every Status has an arm: leaving one out is an error before running.
+    for order in $orders {
+        set note = match $order.status {
+            pending => "waiting for payment",
+            paid => "to ship",
+            shipped => "done",
+            cancelled => "cancelled",
+        }
+        echo $"{order.id}: {note}"
+    }
 }
 
 # PEN-BLK: 3 x 1.50 = 4.50
@@ -76,6 +89,9 @@ fn main() {
 # NB-A5: 3 x 3.20 = 9.60
 # Total: 23.10
 # Unpaid orders: O2, O3
+# O1: done
+# O2: waiting for payment
+# O3: waiting for payment
 
 # From files instead: each row is checked against the type as it is read, and one that does not fit stops
 # the script, naming the file, the row and the field.

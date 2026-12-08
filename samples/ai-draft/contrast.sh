@@ -4,20 +4,35 @@
 #   wsh contrast.sh --min-ratio 7
 
 # The 16 console colours by their echo digit. The map's type reads the keys 0 to F as text.
-set colors: map[str, list[int]] = {
-    0: [0, 0, 0],        1: [0, 0, 128],      2: [0, 128, 0],      3: [0, 128, 128],
-    4: [128, 0, 0],      5: [128, 0, 128],    6: [128, 128, 0],    7: [192, 192, 192],
-    8: [128, 128, 128],  9: [0, 0, 255],      A: [0, 255, 0],      B: [0, 255, 255],
-    C: [255, 0, 0],      D: [255, 0, 255],    E: [255, 255, 0],    F: [255, 255, 255],
+set palette: map[str, str] = {
+    0: "000000",  1: "000080",  2: "008000",  3: "008080",
+    4: "800000",  5: "800080",  6: "808000",  7: "C0C0C0",
+    8: "808080",  9: "0000FF",  A: "00FF00",  B: "00FFFF",
+    C: "FF0000",  D: "FF00FF",  E: "FFFF00",  F: "FFFFFF",
 }
 
-# Relative luminance of a colour: 0 for black to 1 for white.
-fn luminance(rgb: list[int]) -> float {
-    set [r, g, b] = for c in $rgb {
-        set c = $c / 255                         # / always gives a float
-        if $c <= 0.03928 { $c / 12.92 } else { (($c + 0.055) / 1.055) ** 2.4 }
+struct Color {
+    field r: int
+    field g: int
+    field b: int
+
+    # A type function, another way to make a Color: $Color.hex("FF8800")
+    fn hex(text: str) -> Color {
+        set [r, g, b] = for i in [0, 2, 4] {
+            set digits = $text[$i:+2]
+            $(int $"0x{digits}")                 # "0xFF" reads as an int: 255
+        }
+        return {r: $r, g: $g, b: $b}
     }
-    0.2126 * $r + 0.7152 * $g + 0.0722 * $b      # the last line is the function's value
+
+    # Relative luminance: 0 for black to 1 for white.
+    fn luminance(self) -> float {
+        set [r, g, b] = for c in [$self.r, $self.g, $self.b] {
+            set c = $c / 255                     # / always gives a float
+            if $c <= 0.03928 { $c / 12.92 } else { (($c + 0.055) / 1.055) ** 2.4 }
+        }
+        0.2126 * $r + 0.7152 * $g + 0.0722 * $b  # the last line is the function's value
+    }
 }
 
 # Contrast ratio of two luminances: 1 (none) to 21 (black on white).
@@ -29,12 +44,12 @@ fn contrast(a: float, b: float) -> float {
 # Show each colour pair whose contrast ratio is at least min_ratio.
 fn main(min_ratio: float = 4.5) {
     set lum: map[str, float] = {}
-    for [digit, rgb] in $colors {
-        set lum[$digit] = $(luminance $rgb)
+    for [digit, code] in $palette {
+        set lum[$digit] = $Color.hex($code).luminance()
     }
 
-    for [bg, _] in $colors {
-        for [fg, _] in $colors {
+    for [bg, _] in $palette {
+        for [fg, _] in $palette {
             set ratio = $(contrast $lum[$bg] $lum[$fg])
             if $ratio < $min_ratio {
                 echo -n "      "

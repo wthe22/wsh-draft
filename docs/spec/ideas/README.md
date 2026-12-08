@@ -20,10 +20,14 @@ owner's request on 2026-12-08 and tried in [the AI draft samples](../../../sampl
 | [calls](calls.md) | Functions called as commands; parameters as arguments and options; `main` and `--help`; `$( )` |
 | [errors](errors.md) | Failures, `\|\|`, `fail`, `$err`, `ignore` |
 | [values](values.md) | Literals, types, conversion, reading parts, operators |
-| [struct](struct.md) | Fields, methods, a map made into a struct |
+| [struct](struct.md) | Fields, a map made into a struct, methods (`self`) and type functions (`$Rect.square(4)`) |
+| [enum](enum.md) | A fixed set of names, written bare where the type is known |
 | [output](output.md) | Redirection and pipes |
 
 ## Where these ideas go against the decided spec
+
+The owner welcomes it here (2026-12-08): the draft is for improving the design, even when it breaks the
+spec.
 
 - Expressions after `set =` and in conditions, with no `$[ ]`: rejected on 2026-12-06
   ([set](../statements/set.md)). wip's conditions and struct method point this way.
@@ -31,5 +35,6 @@ owner's request on 2026-12-08 and tried in [the AI draft samples](../../../sampl
   `setup_venv .venv "3.14"`.
 - A struct made from a map where its type is known, in place of `$Name(…)`, and no positional fields
   ([struct](../types/struct.md)).
+- A method names `self` first: wip writes `fn total() -> float`.
 - `[0, -1]` picks two items, as in wip; [list](../types/list.md) infers `"abc"[1, -1]` as a slice.
 - `echo … >e` in place of `1>&2 echo …` ([echo](../commands/echo.md)), as in wip.

@@ -14,8 +14,8 @@ true   false   none
 
 ## Types
 
-`str`, `int`, `float`, `bool`, `none`, `date`, `datetime`, `path`, `ver`, `list[T]`, `map[K, V]`, structs, and
-`T | none`.
+`str`, `int`, `float`, `bool`, `none`, `date`, `datetime`, `path`, `ver`, `list[T]`, `map[K, V]`,
+[structs](struct.md), [enums](enum.md), and `T | none`.
 
 - A typed place reads a value into its type: a parameter, a field, `set x: T = …`. In
   `set colors: map[str, list[int]] = {0: […]}` the key `0` is text.
