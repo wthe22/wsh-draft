@@ -1,0 +1,84 @@
+# Orders and items: how many of each item were sold, and for how much.
+# The owner's wip/read-csv.sh, finished with the ideas in docs/spec/ideas/.
+
+struct Item {
+    field id: str
+    field sku: str
+    field name: str
+    field variant: str = ""
+    field price: float
+}
+
+struct OrderItem {
+    field id: str            # an Item's id
+    field qty: int = 1
+}
+
+struct Order {
+    field id: str
+    field create_time: datetime
+    field items: list[OrderItem]
+    field paid: bool = false
+}
+
+struct ItemUsage {
+    field item: Item
+    field qty: int = 0
+
+    # Computed, so a method only: wip had a field and a method both named total.
+    fn total() -> float {
+        $self.qty * $self.item.price
+    }
+}
+
+fn main() {
+    # Dummy items. Where the type is known, a map is made into the struct: each value is read by its
+    # field's type, and a missing or unknown field is an error before running.
+    set items: list[Item] = [
+        {id: I1, sku: "PEN-BLK", name: Pen, variant: Black, price: 1.50},
+        {id: I2, sku: "PEN-RED", name: Pen, variant: Red, price: 1.50},
+        {id: I3, sku: "NB-A5", name: Notebook, price: 3.20},
+    ]
+
+    # Dummy orders
+    set orders: list[Order] = [
+        {id: O1, create_time: 2026-12-01_09:30:00, items: [{id: I1, qty: 2}, {id: I3}], paid: true},
+        {id: O2, create_time: 2026-12-02_14:05:00, items: [{id: I2, qty: 5}]},
+        {id: O3, create_time: 2026-12-03_11:00:00, items: [{id: I1}, {id: I2}, {id: I3, qty: 2}]},
+    ]
+
+    # Calculate: one ItemUsage per item, by item id
+    set usage: map[str, ItemUsage] = {}
+    for item in $items {
+        set usage[$item.id] = {item: $item}
+    }
+    for order in $orders {
+        for line in $order.items {
+            set usage[$line.id].qty += $line.qty     # an id with no item stops the script here
+        }
+    }
+
+    for [_, u] in $usage {
+        echo $"{u.item.sku}: {u.qty} x {u.item.price:.2f} = {u.total():.2f}"
+    }
+    set totals = for [_, u] in $usage { $u.total() }
+    echo $"Total: {totals.sum():.2f}"
+
+    set unpaid = for order in $orders {
+        if $order.paid { skip }
+        $order.id
+    }
+    echo Unpaid orders: $unpaid.join(", ")
+}
+
+# PEN-BLK: 3 x 1.50 = 4.50
+# PEN-RED: 6 x 1.50 = 9.00
+# NB-A5: 3 x 3.20 = 9.60
+# Total: 23.10
+# Unpaid orders: O2, O3
+
+# From files instead: each row is checked against the type as it is read, and one that does not fit stops
+# the script, naming the file, the row and the field.
+#
+#   set items: list[Item] = $(csv items.csv)
+#   set orders: list[Order] = $(json orders.json)

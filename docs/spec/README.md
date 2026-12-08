@@ -94,3 +94,8 @@ Built-in values and their methods.
 |---|---|
 | [random](library/random.md) | Random numbers: `$random` |
 | [env](library/env.md) | The environment: `$env`, `$sh`, `$args` |
+
+## Ideas
+
+[ideas](ideas/README.md): the agent's scratch ideas, an improved version of the owner's latest draft, written
+at the owner's request. Nothing in it is decided.
