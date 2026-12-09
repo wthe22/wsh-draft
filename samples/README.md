@@ -21,6 +21,15 @@ request; nothing in them is decided. [Draft 1](ai-draft-1/README.md) follows the
 [ideas](../docs/spec/ideas/README.md); [draft 2](ai-draft-2/README.md) has its rules in its README;
 [draft 3](ai-draft-3/README.md) adds use cases in draft 2's syntax.
 
+How a draft is made (the owner, 2026-12-10), unless the owner says otherwise for that draft:
+
+- The agent may change the owner's decisions, even rejected ideas, where it finds something better, and
+  settles the draft's open choices itself, each with a short reason.
+- The draft's README says what changed: from the owner's decisions, and from the draft before.
+- When the owner asks for a draft that follows all the rules, such as "follow all rules and draft this
+  syntax", the draft keeps every decision of the owner and changes none.
+- A new draft the owner asks for gets a new folder, `ai-draft-N/`; a fix to a draft goes in its own folder.
+
 `review/`: cases set aside for the owner to review, such as where commands and expressions meet
 (`commands-meet-expressions.md`); nothing in it is decided.
 
