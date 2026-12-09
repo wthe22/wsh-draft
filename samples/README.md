@@ -18,7 +18,8 @@ syntax of the earlier drafts, not of the spec; what they show is written up by s
 
 `ai-draft-N/`: the agent's drafts improving on `wip/`, one folder per draft, written at the owner's
 request; nothing in them is decided. [Draft 1](ai-draft-1/README.md) follows the
-[ideas](../docs/spec/ideas/README.md); [draft 2](ai-draft-2/README.md) has its rules in its README.
+[ideas](../docs/spec/ideas/README.md); [draft 2](ai-draft-2/README.md) has its rules in its README;
+[draft 3](ai-draft-3/README.md) adds use cases in draft 2's syntax.
 
 `review/`: cases set aside for the owner to review, such as where commands and expressions meet
 (`commands-meet-expressions.md`); nothing in it is decided.
