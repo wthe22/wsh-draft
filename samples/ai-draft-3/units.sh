@@ -9,10 +9,10 @@ struct App {
     field keep_alive: bool = true        # start it again after a crash
 }
 
-set apps: list[App] = [
-    {name: shop, port: 3000},
-    {name: blog, port: 4000},
-    {name: report, port: 5000, keep_alive: false},
+set apps = [
+    $App(name: shop, port: 3000),
+    $App(name: blog, port: 4000),
+    $App(name: report, port: 5000, keep_alive: false),
 ]
 
 # Write a service file for each app.

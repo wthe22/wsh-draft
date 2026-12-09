@@ -14,7 +14,7 @@ are short, so the whole language can be read in one sitting.
 
 ## New in draft 3
 
-Grammar the samples needed. Everything else is as in draft 2.
+Grammar the samples needed. Everything else is as in draft 2, but for the changes below.
 
 ```
 fn main add(text: str) { … }     A subcommand: wsh todo.sh add "Buy milk"
@@ -34,11 +34,42 @@ $"""…{name}…"""                  Multi-line text with values, dedented as ""
 - A function's value is not its output: `unit $app > $file` writes nothing, since `unit` gives its text and
   prints nothing.
 
-## Open
+## Decided by the agent
 
-- The subcommand form: `fn main add`, as Nushell's `def "main add"`; a `sub` keyword; or a `match` in `main`.
-- `ok` as a builtin, or a form of its own.
-- Whether the script's own functions can take a block too: `retry 3 { … }`.
+The owner left these to the agent (2026-12-10).
+
+- Subcommands are `fn main WORD(…)`, as Nushell's `def "main add"`. Each has its own typed parameters and
+  `--help`, and reads as it is typed: `wsh todo.sh add`. A `sub` keyword would add a word for nothing, and a
+  `match` in `main` loses the typed parameters.
+- `ok` is a builtin, so it needs no form of its own.
+- Only builtins take a block, for now; the script's own functions may later (`retry 3 { … }`).
+
+## Changed from draft 2
+
+- `if not WORD`, as wip writes it: `if not $file.exists()`. A longer condition still takes `$[ ]`:
+  `if $[not $task.done and $task.due != none]`.
+- A struct is written `$Task(text: $text, due: $due)`, as the decided [struct](../../docs/spec/types/struct.md)
+  has it. Drafts 1 and 2 made a map into a struct where the type was known; that map changed type by its
+  place, which draft 2's literal rules rule out. Data from outside, such as `json read`, is still read into
+  the struct, as text is read into a version.
+
+## Where the drafts differ from the owner's decisions
+
+Kept because the agent finds them better:
+
+- A function is called as a command, without `$`: `save $tasks`, and `$(load)` for its value.
+  [fn](../../docs/spec/statements/fn.md) says never; wip calls `setup_venv .venv "3.14"` this way, and the
+  script's functions then read like the programs around them.
+- Operators work inside `$x[…]` and `$x.f(…)` too, not only in `$[ ]`: `$s[$i + 1]`. They belong to a `$`
+  form, so the switch is still seen.
+- A statement takes one word: `set msg = Hello World` is an error, where
+  [string](../../docs/spec/types/string.md) calls `Hello World` an unquoted string. Otherwise
+  `set n = $n * 2` would quietly be the text `3 * 2`.
+- Redirection goes after the command, as in wip: `echo … >e`, `>n`, `> FILE`, in place of `1>&2 echo …`
+  ([echo](../../docs/spec/commands/echo.md)). The owner is still working on it.
+- `for [key, value] in $map` takes each pair apart in the loop's head;
+  [for](../../docs/spec/expression/for.md) does it in the body with `set [key, value] = $pair`.
+- A method names `self` first; wip writes `fn total()`.
 
 ## Not covered yet
 

@@ -18,7 +18,7 @@ fn main add(
     due: date | none = none,             # the day it is due
 ) {
     set tasks = $(load)
-    $tasks.append({text: $text, due: $due})          # the map is made into a Task: the list's type is known
+    $tasks.append($Task(text: $text, due: $due))     # a Task, its fields given by name
     save $tasks
     echo $"Added {tasks.len()}. {text}"
 }
@@ -61,7 +61,7 @@ fn main done(
 
 # The saved tasks; none yet when the file does not exist.
 fn load() -> list[Task] {
-    if $[not $file.exists()] {
+    if not $file.exists() {
         return []
     }
     return $(json read $file)            # each item is checked against Task as it is read
