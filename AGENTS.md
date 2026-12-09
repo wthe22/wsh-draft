@@ -96,7 +96,8 @@ they pass. Prototype work checks `wsh-proto` alone, so the owner's unfinished co
   its new name; `git rm` a deleted one.
 - A new script: `git add` it, `git update-index --chmod=+x` it, and commit with `git commit -i -m "…" -- <files>`;
   a plain path list commits it as not executable.
-- Do not push or rewrite history unless asked.
+- Do not push or rewrite history unless asked. A commit that changes an AI draft is always pushed
+  (`samples/README.md`).
 
 ## When you find a mistake
 

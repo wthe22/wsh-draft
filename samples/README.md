@@ -29,6 +29,7 @@ How a draft is made (the owner, 2026-12-10), unless the owner says otherwise for
 - When the owner asks for a draft that follows all the rules, such as "follow all rules and draft this
   syntax", the draft keeps every decision of the owner and changes none.
 - A new draft the owner asks for gets a new folder, `ai-draft-N/`; a fix to a draft goes in its own folder.
+- Every commit that changes a draft is pushed right away, so the owner can read it anywhere.
 
 `review/`: cases set aside for the owner to review, such as where commands and expressions meet
 (`commands-meet-expressions.md`); nothing in it is decided.
