@@ -34,27 +34,29 @@ if $done { … }             #                    one value needs no $[ ]
 
 ## Literals: no guessing
 
-Added on 2026-12-09, from the owner: leaving a version unquoted is a bad idea, since `3.10` can be read as
-a float and lose data.
+From the owner (2026-12-09 and 2026-12-10): a version is a kind of string, so it is quoted. Text is the
+safe format: in doubt, quote, and it is read exactly. An unquoted `3.10` is a number, unsafe for a
+version.
 
 ```
-py: ver = "3.14"           # a version is written as text; the ver place reads it
-py: ver = 3.14             # error: 3.14 is a float; write the version as text: "3.14"
-set n = 3.10               # error: 3.10 reads back as 3.1; write 3.1, or "3.10" for text
-echo Python 3.10           # the same error: no digit is dropped on the way to a command
+py: ver = "3.14"           # a version is text, so quoted: "3.10" stays 3.10
+py: ver = 3.14             # error: 3.14 is a number; a version is written as text: "3.14"
+set n = 3.10               # the number 3.1, as 2.50 is 2.5
+echo Python 3.10           # Python 3.1: a number; quote it to keep the text
 wsh py-setup.sh --py 3.10  # the version 3.10: from outside, a word is text
 ```
 
-1. A literal's type comes from how it is written, the same in every place: `3` an int, `3.5` a float,
-   `2026-12-09` a date, `true`, `none`, anything else text.
-2. A typed place (a parameter, a field, `set x: T`) takes a value of its own type, or text it reads
-   exactly. Nothing else is converted for it: a float is never made into a version, a number never into
-   text.
-3. A number is written the way it reads back: `3.10` reads back as `3.1` and `0755` as `755`, so both are
-   errors before running (`_` between digits is fine: `1_000`). So a number given to a program, or
-   printed, keeps every digit written: `sleep 2`.
+1. A literal's type comes from how it is written, the same in every place: `3` an int, `3.10` a float
+   (3.1), `2026-12-09` a date, `true`, `none`, anything else text.
+2. A version is a kind of text, a subtype of `str`: written quoted, kept exactly as written, and usable
+   wherever text is.
+3. A typed place (a parameter, a field, `set x: T`) takes a value of its own type, or text it reads
+   exactly. Nothing else is converted for it: a number is never made into a version, nor into text.
 4. Text from outside, such as the script's arguments, a program's output or a file, is read by the type of
    the place it goes to.
+
+Dropped on 2026-12-10: an error for a number that does not read back as written (`3.10`). The owner: any
+`3.10` is 3.1, as `2.50` is 2.5.
 
 ## Changed from draft 1
 
@@ -83,8 +85,7 @@ version). Draft 2 reads it by its look everywhere, so `setup_venv .venv 3.14` is
 
 - A comparison in a condition takes `$[ ]`: `if $[$n < $min or $n > $max]`.
 - In a command, `echo $n + 1` prints `3 + 1` without a word of warning, as in bash.
-- Some text needs quotes that bash does without: `echo Python "3.10"`, map keys `"0"`, and a price is
-  written `1.5`, not `1.50`.
+- Some text needs quotes that bash does without: a version, `echo Python "3.10"`, map keys `"0"`.
 
 ## Open
 
@@ -92,8 +93,7 @@ version). Draft 2 reads it by its look everywhere, so `setup_venv .venv 3.14` is
 - Whether a command warns about an operator standing alone next to a `$` value: `echo $n + 1`.
 - `set msg = Hello World` is an error here (one word); the decided spec calls `Hello World` an unquoted
   string.
-- Whether a command's words keep their written text instead, as bash does, so `echo Python 3.10` prints
-  it. A word would then mean one thing in a command and another after `set =`.
+- Whether a leading zero warns: `chmod 0755` gives the program 755, where `chmod "0755"` was meant.
 
 ## Samples
 
