@@ -26,6 +26,8 @@ How a draft is made (the owner, 2026-12-10), unless the owner says otherwise for
 - The agent may change the owner's decisions, even rejected ideas, where it finds something better, and
   settles the draft's open choices itself, each with a short reason.
 - The draft's README says what changed: from the owner's decisions, and from the draft before.
+- New syntax and features are explained as [Writing rules](../docs/README.md#writing-rules) says: what they
+  are for and which languages have them.
 - When the owner asks for a draft that follows all the rules, such as "follow all rules and draft this
   syntax", the draft keeps every decision of the owner and changes none.
 - A new draft the owner asks for gets a new folder, `ai-draft-N/`; a fix to a draft goes in its own folder.

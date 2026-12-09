@@ -16,23 +16,51 @@ are short, so the whole language can be read in one sitting.
 
 Grammar the samples needed. Everything else is as in draft 2, but for the changes below.
 
-```
-fn main add(text: str) { … }     A subcommand: wsh todo.sh add "Buy milk"
-$(ok curl -fs $url)              true when the command succeeds, false when it fails
-cd web { npm run build }         A builtin taking a block: the block runs in web/
-defer rm -r $tmp                 Runs when the function ends, whether it succeeds or fails
-$table | clip                    A value line sent into a program, one line per item,
-$(unit $app) > $file             or into a file
-$"""…{name}…"""                  Multi-line text with values, dedented as """…"""
-```
+### Subcommands: `fn main add(…)`
 
-- `fn main WORD(…)` is a subcommand. Its comment and parameters make its `--help`, and `wsh todo.sh --help`
-  lists the subcommands.
-- `ok` gives a bool and never stops the script, so a program's success is one word in an `if`.
-- `cd DIR { … }` goes back to where it was after the block, even after a failure.
-- Several `defer`s in a function run last first.
-- A function's value is not its output: `unit $app > $file` writes nothing, since `unit` gives its text and
-  prints nothing.
+One script with several actions, each with its own arguments and help, the way `git commit` and `git push`
+are actions of one program. Each `fn main WORD` is one action: `wsh todo.sh add "Buy milk"` runs
+`main add`. Its comment and parameters make its `--help`, and `wsh todo.sh --help` lists the actions.
+Found in: Nushell (`def "main add"`, the same idea), Python's Typer (`@app.command()`), Rust's clap
+(`#[derive(Subcommand)]`).
+
+### `ok`: a program's yes or no
+
+In wsh a program that fails stops the script. But some programs answer a question with their exit status,
+where "no" is not an error: `git diff --quiet` exits 1 when there are changes. `$(ok git diff --quiet)` runs
+the program and gives `true` or `false`, never stopping the script, so the answer can go in an `if`. Found in:
+bash and fish, where `if git diff --quiet` does this; Ruby's `system("…")`, which gives true or false.
+
+### `cd DIR { … }`: work in another folder, then come back
+
+`cd web { npm run build }` runs the block in `web/`, and the script is back where it was when the block
+ends, even when a command in it fails. With a plain `cd web` and `cd ..` later, a failure in between leaves
+the rest of the script in the wrong folder. Found in: Ruby (`Dir.chdir("web") do … end`), Python 3.11
+(`with contextlib.chdir("web"):`); bash gets it from a subshell, `(cd web && npm run build)`.
+
+### `defer`: clean up when the function ends
+
+`defer rm -r $tmp` runs `rm -r $tmp` when the function ends, however it ends: finished, returned early, or
+stopped by a failure. The clean-up is written right after what it cleans up, so no way out of the function
+can forget it. Several `defer`s run last first, the order things are usually undone in. Found in: Go (the
+same); Swift and Zig, at the end of the block; Python and Java get it with `try … finally`, bash with
+`trap … EXIT`.
+
+### A value sent into a program or a file
+
+A line starting with a value can go on with `|` into a program's input, `$table | clip`, or with `>` into a
+file, `$(unit $app) > $file`. A list goes one line per item. bash has to print the value first:
+`echo "$x" | clip`. Found in: PowerShell and Nushell, where a pipeline can start with a value.
+
+A function's value is not its output: `unit $app > $file` writes nothing, since `unit` gives its text and
+prints nothing.
+
+### `$"""…"""`: multi-line text with values
+
+Several lines of text with `{name}` filled in, for a template such as a config file. The indent every line
+shares is removed, so the text can sit indented in the code and still start at the left in the file. Found
+in: C# 11 (`$"""…"""`, the same form), Kotlin (`"""…""".trimIndent()`), Python (`f"""…"""` with
+`textwrap.dedent`); bash's here-documents (`<<EOF`).
 
 ## Decided by the agent
 

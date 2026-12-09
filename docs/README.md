@@ -29,6 +29,9 @@ shells and languages do a thing: `reference/`.
   place for what changed.
 - **Plain.** As simple and plain as it can be without losing core information or becoming ambiguous; no
   explanation that is not needed. A long file is fine when it is plain.
+- **Explain what is new.** New syntax or a feature no spec covers gets a short explanation when it is not
+  commonly known: what it is for, in plain words, and which languages have it. Long enough to give the main
+  idea and its purpose, never so long that it feels heavy.
 - **Decisions first.** A doc that holds decisions states them first and plainly, so they read alone; reasons
   and discussion come after. A reader never has to go through a discussion to learn what was decided.
 - **One home per fact.** Link instead of repeating.
