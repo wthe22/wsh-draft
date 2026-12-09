@@ -16,8 +16,9 @@ syntax of the earlier drafts, not of the spec; what they show is written up by s
 
 [`scratchpad/`](scratchpad/README.md): sample code tried while designing; nothing in it is decided.
 
-`ai-draft/`: the agent's improved version of `wip/`, written at the owner's request; nothing in it is
-decided. Its rules: [ideas](../docs/spec/ideas/README.md).
+`ai-draft-N/`: the agent's drafts improving on `wip/`, one folder per draft, written at the owner's
+request; nothing in them is decided. [Draft 1](ai-draft-1/README.md) follows the
+[ideas](../docs/spec/ideas/README.md); [draft 2](ai-draft-2/README.md) has its rules in its README.
 
 `review/`: cases set aside for the owner to review, such as where commands and expressions meet
 (`commands-meet-expressions.md`); nothing in it is decided.

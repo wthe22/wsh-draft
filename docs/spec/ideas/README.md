@@ -1,7 +1,7 @@
 # Ideas
 
 The agent's scratch ideas: an improved version of the owner's latest draft (`samples/wip/`), written at the
-owner's request on 2026-12-08 and tried in [the AI draft samples](../../../samples/ai-draft/README.md).
+owner's request on 2026-12-08 and tried in [the AI draft samples](../../../samples/ai-draft-1/README.md).
 **Nothing here is decided**; the decided spec is the rest of [spec](../README.md).
 
 ## The core

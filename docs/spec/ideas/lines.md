@@ -31,4 +31,6 @@ $items.append($x)          Expression: starts with anything else: $, a number, a
 
 ## Open
 
-- Whether `$[ ]` is still the form for computing in a command's words, or `( )` as in Nushell.
+- Whether `$[ ]` is still the form for computing in a command's words. `( )` as in Nushell: clean, but too
+  implicit (the owner, 2026-12-09): `echo hello (world!)` would run `world!`. Tried instead:
+  [draft 2](../../../samples/ai-draft-2/README.md).

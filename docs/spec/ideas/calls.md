@@ -26,7 +26,7 @@ fn name(a: T, b: T = default, flag: bool = false) -> R { … }
 
 - `fn main(…)`'s parameters are the script's arguments: `wsh backup.sh survival --keep 3`.
 - `--help` is made from the signature: the comment right above `fn main` describes the script, and the
-  comment after a parameter describes it. Example: [backup.sh](../../../samples/ai-draft/backup.sh).
+  comment after a parameter describes it. Example: [backup.sh](../../../samples/ai-draft-1/backup.sh).
 
 ## `$( )`
 
