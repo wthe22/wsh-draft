@@ -32,6 +32,30 @@ if $done { … }             #                    one value needs no $[ ]
 6. A line starting with `$` is one value, which must be used: `$items.append($x)`. At the prompt it is
    printed: `$[2 ** 10]`.
 
+## Literals: no guessing
+
+Added on 2026-12-09, from the owner: leaving a version unquoted is a bad idea, since `3.10` can be read as
+a float and lose data.
+
+```
+py: ver = "3.14"           # a version is written as text; the ver place reads it
+py: ver = 3.14             # error: 3.14 is a float; write the version as text: "3.14"
+set n = 3.10               # error: 3.10 reads back as 3.1; write 3.1, or "3.10" for text
+echo Python 3.10           # the same error: no digit is dropped on the way to a command
+wsh py-setup.sh --py 3.10  # the version 3.10: from outside, a word is text
+```
+
+1. A literal's type comes from how it is written, the same in every place: `3` an int, `3.5` a float,
+   `2026-12-09` a date, `true`, `none`, anything else text.
+2. A typed place (a parameter, a field, `set x: T`) takes a value of its own type, or text it reads
+   exactly. Nothing else is converted for it: a float is never made into a version, a number never into
+   text.
+3. A number is written the way it reads back: `3.10` reads back as `3.1` and `0755` as `755`, so both are
+   errors before running (`_` between digits is fine: `1_000`). So a number given to a program, or
+   printed, keeps every digit written: `sleep 2`.
+4. Text from outside, such as the script's arguments, a program's output or a file, is read by the type of
+   the place it goes to.
+
 ## Changed from draft 1
 
 ```
@@ -45,6 +69,10 @@ return for l in $lines { … }         return $[for l in $lines { … }]
 Back to the decided rule ([commands and expressions](../../docs/spec/core/commands-and-expressions.md)):
 computing happens only in `$[ ]`, now with conditions too.
 
+Draft 1 read a word written in the script by its parameter's type (`3.14` given to `py: ver` was the
+version). Draft 2 reads it by its look everywhere, so `setup_venv .venv 3.14` is an error and
+`setup_venv .venv "3.14"` is right, as wip writes it.
+
 ## Why
 
 - One rule for every place: a reader finds every computation by its `$`.
@@ -55,6 +83,8 @@ computing happens only in `$[ ]`, now with conditions too.
 
 - A comparison in a condition takes `$[ ]`: `if $[$n < $min or $n > $max]`.
 - In a command, `echo $n + 1` prints `3 + 1` without a word of warning, as in bash.
+- Some text needs quotes that bash does without: `echo Python "3.10"`, map keys `"0"`, and a price is
+  written `1.5`, not `1.50`.
 
 ## Open
 
@@ -62,6 +92,8 @@ computing happens only in `$[ ]`, now with conditions too.
 - Whether a command warns about an operator standing alone next to a `$` value: `echo $n + 1`.
 - `set msg = Hello World` is an error here (one word); the decided spec calls `Hello World` an unquoted
   string.
+- Whether a command's words keep their written text instead, as bash does, so `echo Python 3.10` prints
+  it. A word would then mean one thing in a command and another after `set =`.
 
 ## Samples
 

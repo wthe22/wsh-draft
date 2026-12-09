@@ -3,12 +3,12 @@
 #
 #   wsh contrast.sh --min-ratio 7
 
-# The 16 console colours by their echo digit. The map's type reads the keys 0 to F as text.
+# The 16 console colours by their echo digit. The keys are quoted: 0 alone is a number, not text.
 set palette: map[str, str] = {
-    0: "000000",  1: "000080",  2: "008000",  3: "008080",
-    4: "800000",  5: "800080",  6: "808000",  7: "C0C0C0",
-    8: "808080",  9: "0000FF",  A: "00FF00",  B: "00FFFF",
-    C: "FF0000",  D: "FF00FF",  E: "FFFF00",  F: "FFFFFF",
+    "0": "000000",  "1": "000080",  "2": "008000",  "3": "008080",
+    "4": "800000",  "5": "800080",  "6": "808000",  "7": "C0C0C0",
+    "8": "808080",  "9": "0000FF",  "A": "00FF00",  "B": "00FFFF",
+    "C": "FF0000",  "D": "FF00FF",  "E": "FFFF00",  "F": "FFFFFF",
 }
 
 struct Color {

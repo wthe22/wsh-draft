@@ -6,7 +6,7 @@
 
 # Set up a venv and install this project into it.
 fn main(
-    py: ver = 3.14,          # Python version for the venv
+    py: ver = "3.14",        # Python version for the venv: quoted, as 3.14 alone is a float
     dir: path = .venv,       # where the venv goes
 ) {
     setup_venv $dir $py      # the script's own function, called like any command

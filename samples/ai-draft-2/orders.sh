@@ -36,10 +36,11 @@ struct ItemUsage {
 fn main() {
     # Dummy items. Where the type is known, a map is made into the struct: each value is read by its
     # field's type, and a missing or unknown field is an error before running.
+    # A price is 1.5, not 1.50: a number is written as it reads back. The output shows two places.
     set items: list[Item] = [
-        {id: I1, sku: "PEN-BLK", name: Pen, variant: Black, price: 1.50},
-        {id: I2, sku: "PEN-RED", name: Pen, variant: Red, price: 1.50},
-        {id: I3, sku: "NB-A5", name: Notebook, price: 3.20},
+        {id: I1, sku: "PEN-BLK", name: Pen, variant: Black, price: 1.5},
+        {id: I2, sku: "PEN-RED", name: Pen, variant: Red, price: 1.5},
+        {id: I3, sku: "NB-A5", name: Notebook, price: 3.2},
     ]
 
     # Dummy orders. status: shipped is read as a Status, because the field's type is known.

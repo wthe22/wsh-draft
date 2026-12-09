@@ -8,6 +8,7 @@ $(python --version).split()                  # [Python, 3.14.0]: a value alone i
 $[2 ** 10]                                   # 1024: computing always has its $[ ]
 echo $[2 ** 10] KiB                          # 1024 KiB: the same in a command's words
 echo 2 ** 10                                 # 2 ** 10: no $, so text
+echo Python "3.10"                           # Python 3.10: unquoted, 3.10 is an error (it reads back as 3.1)
 echo hello (world!)                          # hello (world!)
 $(glob *.log).len()                          # 3
 for f in $(glob *.log) { echo $f $f.size() } # each log with its size in bytes
